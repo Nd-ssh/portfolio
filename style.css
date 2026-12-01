@@ -5524,3 +5524,11 @@ button.video-credits__soon:hover { color: var(--ink); padding-left: 8px; }
 .bk-kpis strong { font-family: var(--font-display); font-weight: 900; font-size: clamp(34px, 3.4vw, 46px); line-height: 1; color: var(--b); }
 .bk-kpis span { font-size: 14px; line-height: 1.4; color: var(--ink-soft); }
 @media (max-width: 900px) { .bk-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Black Friday PC@9 : 4 vidéos sur une ligne (2 x 2 sur téléphone) */
+.bk-phones--quatre { flex-wrap: nowrap; gap: 24px; }
+.bk-phones--quatre .bk-phone--video { width: auto; flex: 1 1 0; max-width: 240px; }
+@media (max-width: 700px) {
+  .bk-phones--quatre { flex-wrap: wrap; gap: 16px; }
+  .bk-phones--quatre .bk-phone--video { flex: 0 0 calc(50% - 8px); max-width: none; }
+}
