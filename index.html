@@ -221,6 +221,7 @@
         <li data-en="B2B client area redesign: benchmark, user journey, mockups">Refonte de l'espace client B2B : benchmark, parcours, maquettes</li>
         <li data-en="Time-tracking and admin tool with a tablet check-in kiosk (my own initiative)">Outil de pointage et d'administration, avec borne sur tablette (mon initiative)</li>
         <li data-en="Automated weekly data report (Search Console, GA4, PostHog)">Rapport data hebdomadaire automatisé (Search Console, GA4, PostHog)</li>
+        <li data-en="AI-assisted development: intranet, client area, time-tracking tool">Développement assisté par IA : intranet, espace client, outil de pointage</li>
       </ul>
     </button>
     <button type="button" class="logos__item" data-brand="pca9">
@@ -228,11 +229,12 @@
       <span class="logos__name">PC@9</span>
       <span class="logos__desc" data-en="Refurbished tech store">Boutique de reconditionné</span>
       <ul class="logos__missions">
+        <li data-en="E-commerce redesign of pcaneuf.fr on Odoo: catalogue, filters, product pages">Refonte e-commerce de pcaneuf.fr sous Odoo : catalogue, filtres, fiches produits</li>
+        <li data-en="2026 Black Friday campaign: 44 pieces across 4 networks">Campagne Black Friday 2026 : 44 créations sur 4 réseaux</li>
+        <li data-en="TikTok Shop store and marketplaces (Amazon, Leboncoin, eBay)">Boutique TikTok Shop et places de marché (Amazon, Leboncoin, eBay)</li>
+        <li data-en="AI-assisted development: &ldquo;Find my PC&rdquo; simulator, visual generators">Développement assisté par IA : simulateur «&nbsp;Trouver mon PC&nbsp;», générateurs de visuels</li>
         <li data-en="Full redesign of the in-store print collateral">Refonte complète des supports boutique (print)</li>
-        <li data-en="&ldquo;Find your PC&rdquo; online configurator">Configurateur «&nbsp;Trouvez votre PC&nbsp;» en ligne</li>
-        <li data-en="Live Chat and customer re-engagement emailings">Live Chat et emailings relance clients</li>
         <li data-en="SEO indexation unblocked on Google">Déblocage SEO indexation Google</li>
-        <li data-en="Header CTA and category banner deployed on the Odoo site">CTA header et bandeau catégories déployés sur le site Odoo</li>
       </ul>
     </button>
     <button type="button" class="logos__item" data-brand="greenleo">
@@ -600,9 +602,9 @@
           <span class="logo-chip"><img src="assets/logos/greenleo.png" alt="Logo GreenLeo" loading="lazy"></span>
         </div>
         <h3><span class="timeline__co"><a href="https://itgreen.eu" target="_blank" rel="noopener">ITGREEN<span class="timeline__ext" aria-hidden="true">↗</span></a>, <a href="https://www.pcaneuf.fr" target="_blank" rel="noopener">PC@9<span class="timeline__ext" aria-hidden="true">↗</span></a>, <a href="https://greenleo.fr" target="_blank" rel="noopener">GreenLeo<span class="timeline__ext" aria-hidden="true">↗</span></a></span><em data-en="Marketing and Digital Projects Manager">Responsable marketing et projets digitaux</em></h3>
-        <p data-en="Permanent contract since October 2026, after a year as an apprentice. All the digital communication and part of the print for the three brands.">En CDI depuis octobre 2026, après un an d'alternance. Toute la com digitale et une partie du print des trois marques.</p>
+        <p data-en="Permanent contract since October 2026, after a year as an apprentice. All the digital communication and part of the print for the three brands, and internal tools built with AI-assisted development.">En CDI depuis octobre 2026, après un an d'alternance. Toute la com digitale et une partie du print des trois marques, et des outils internes conçus en développement assisté par IA.</p>
         <div class="timeline__tags">
-          <span data-en="Multi-brand">Multi-marques</span><span>SEO</span><span>Data</span><span>Print</span><span>Web</span><span>E-commerce</span>
+          <span data-en="Multi-brand">Multi-marques</span><span>SEO</span><span>Data</span><span>Print</span><span>Web</span><span>E-commerce</span><span data-en="AI-assisted development">Développement assisté par IA</span>
         </div>
         <button type="button" class="timeline__works" data-brand="itgreen"><span data-en="See the work">Voir les créations</span> <span aria-hidden="true">→</span></button>
       </div>
@@ -2431,11 +2433,17 @@
 
   const navLinks = document.querySelectorAll('.nav__links a');
   const sections = ['accueil','aujourdhui','creer','ecrire','piloter','parcours','contact'].map(id => document.getElementById(id)).filter(Boolean);
+  let spyReady = false;
+  addEventListener('load', () => {
+    const t = location.hash && document.getElementById(location.hash.slice(1));
+    if (t) t.scrollIntoView();
+    setTimeout(() => { spyReady = true; }, 600);
+  });
   const spy = new IntersectionObserver((entries) => {
     entries.forEach(e => {
       if (e.isIntersecting) {
         navLinks.forEach(l => l.classList.toggle('is-active', l.dataset.section === e.target.id));
-        if (!sheet || !sheet.classList.contains('is-open')) { if (location.hash !== '#' + e.target.id) history.replaceState(null, '', '#' + e.target.id); }
+        if (spyReady && (!sheet || !sheet.classList.contains('is-open')) && location.hash !== '#' + e.target.id) history.replaceState(null, '', '#' + e.target.id);
       }
     });
   }, { rootMargin: '-40% 0px -55% 0px' });
