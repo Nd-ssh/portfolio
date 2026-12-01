@@ -51,7 +51,7 @@
   const L = (a) => a[en() ? 1 : 0];
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  let RAYON = 430, cartes = [], angles = [], rot = 0, cible = 0, vit = 0, actif = -1, cur = 0, filtre = 'tout';
+  let charge = -1, RAYON = 430, cartes = [], angles = [], rot = 0, cible = 0, vit = 0, actif = -1, cur = 0, filtre = 'tout';
   const norm = a => { a %= 2 * Math.PI; return a > Math.PI ? a - 2 * Math.PI : a < -Math.PI ? a + 2 * Math.PI : a; };
   const compteur = document.getElementById('c3d-compteur');
 
@@ -73,16 +73,26 @@
       el.style.cssText = `width:${w}px;height:${h}px;margin:${-h/2}px 0 0 ${-w/2}px;transform:rotateY(${a}rad) translateZ(${RAYON}px)`;
       const titre = en() ? it.en : it.fr;
       let inner = '';
-      if (it.t === 'video') inner = `<video muted loop playsinline preload="none" poster="${V + it.src}-poster.webp" src="${V + it.src}.mp4" aria-label="${titre}"></video>`;
-      else if (it.t === 'slides') inner = `<div class="c3d-slides">${it.imgs.map((s, k) => `<img src="${s}" alt="${titre}, ${k + 1}/${it.imgs.length}" loading="lazy" draggable="false">`).join('')}</div><button type="button" class="c3d-nav c3d-nav--g" data-d="-1" aria-label="${en() ? 'Previous slide' : 'Slide précédente'}">‹</button><button type="button" class="c3d-nav c3d-nav--d" data-d="1" aria-label="${en() ? 'Next slide' : 'Slide suivante'}">›</button><div class="c3d-points">${it.imgs.map((_, k) => `<i${k ? '' : ' class="on"'}></i>`).join('')}</div>`;
-      else if (it.t === 'flip') inner = `<div class="c3d-flip">${it.imgs.map((s, k) => `<img src="${s}" alt="${titre}, ${k ? (en() ? 'back' : 'verso') : (en() ? 'front' : 'recto')}" loading="lazy" draggable="false">`).join('')}</div><span class="c3d-astuce">${en() ? 'Click to flip' : 'Cliquez pour retourner'}</span>`;
-      else inner = `<img src="${it.imgs[0]}" alt="${titre}" loading="lazy" draggable="false">`;
+      if (it.t === 'video') inner = `<video muted loop playsinline preload="none" data-poster="${V + it.src}-poster.webp" data-src="${V + it.src}.mp4" aria-label="${titre}"></video>`;
+      else if (it.t === 'slides') inner = `<div class="c3d-slides">${it.imgs.map((s, k) => `<img data-src="${s}" alt="${titre}, ${k + 1}/${it.imgs.length}" decoding="async" draggable="false">`).join('')}</div><button type="button" class="c3d-nav c3d-nav--g" data-d="-1" aria-label="${en() ? 'Previous slide' : 'Slide précédente'}">‹</button><button type="button" class="c3d-nav c3d-nav--d" data-d="1" aria-label="${en() ? 'Next slide' : 'Slide suivante'}">›</button><div class="c3d-points">${it.imgs.map((_, k) => `<i${k ? '' : ' class="on"'}></i>`).join('')}</div>`;
+      else if (it.t === 'flip') inner = `<div class="c3d-flip">${it.imgs.map((s, k) => `<img data-src="${s}" alt="${titre}, ${k ? (en() ? 'back' : 'verso') : (en() ? 'front' : 'recto')}" decoding="async" draggable="false">`).join('')}</div>`;
+      else inner = `<img data-src="${it.imgs[0]}" alt="${titre}" decoding="async" draggable="false">`;
       el.innerHTML = `<div class="c3d-cadre"><span class="c3d-badge">${ICO[it.t]}${L(NOM[it.t])}</span>${inner}</div><div class="c3d-legende"><b>${titre}</b><span>${MARQUES[it.m]} · ${L(it.ty)}</span></div>`;
       el._i = i; el._slide = 0; el._n = it.imgs ? it.imgs.length : 1;
       anneau.appendChild(el); cartes.push(el); angles.push(a);
     });
-    cur = garder && garder < cartes.length ? garder : 0;
+    cur = garder && garder < cartes.length ? garder : 0; charge = -1;
     rot = cible = -angles[cur]; actif = -1;
+  }
+  // Charge les créations proches de l'avant (le chargement différé du navigateur ne marche pas dans la 3D, surtout sur iPhone)
+  function charger(f){
+    const n = cartes.length;
+    for (let d = -4; d <= 4; d++) {
+      const c = cartes[(f + d + n) % n]; if (!c || c._charge) continue;
+      c._charge = true;
+      c.querySelectorAll('img[data-src]').forEach(im => { im.src = im.dataset.src; });
+      const v = c.querySelector('video[data-src]'); if (v) { v.poster = v.dataset.poster; v.src = v.dataset.src; }
+    }
   }
   function aller(i){ const n = cartes.length; i = (i + n) % n; cur = i; cible = rot + norm(-angles[i] - rot); }
   function devant(){ let best = 0, bd = 9; angles.forEach((a, i) => { const d = Math.abs(norm(a + rot)); if (d < bd) { bd = d; best = i; } }); return best; }
@@ -172,6 +182,7 @@
       c.style.visibility = d < -0.1 ? 'hidden' : 'visible';
     });
     const f = devant();
+    if (f !== charge) { charge = f; charger(f); }
     if (f !== actif && Math.abs(norm(angles[f] + rot)) < 0.08) {
       if (actif >= 0 && cartes[actif]) { cartes[actif].classList.remove('is-front'); const v = cartes[actif].querySelector('video'); if (v) v.pause(); }
       actif = f; const c = cartes[f]; c.classList.add('is-front');

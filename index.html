@@ -34,7 +34,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,600;1,9..144,900&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@600&display=swap" onload="this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,600;1,9..144,900&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@600&display=swap"></noscript>
 <link rel="preload" as="image" href="assets/realisations/enderjeta-portrait-v2.jpg">
-<link rel="stylesheet" href="style.css?v=104">
+<link rel="stylesheet" href="style.css?v=112">
 
 <!-- Mesure d'audience : PostHog sans cookie (persistance en mémoire), chargé après idle, avec enregistrement anonyme des visites (tout ce qui est tapé dans les champs est masqué). Pas de bandeau nécessaire. -->
 <script>
@@ -152,9 +152,6 @@
           <span data-en="See my work">Voir mes réalisations</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
         </a>
-        <a href="cv-enderjeta-fr.pdf" data-href-en="cv-enderjeta-en.pdf" class="btn btn--ghost" download>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg><span data-en="Download my CV">Télécharger mon CV</span>
-        </a>
         <button type="button" class="btn btn--ghost" data-cv-preview><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span data-en="View my CV">Voir mon CV</span></button>
       </div>
     </div>
@@ -216,7 +213,8 @@
 
   <!-- Une ligne par marque ; un clic ouvre la fenêtre de ses créations -->
   <div class="logos">
-    <button type="button" class="logos__item" data-brand="itgreen">
+    <button type="button" class="logos__item logos__item--itgreen" data-brand="itgreen">
+        <span class="logos__cover" aria-hidden="true"><img src="assets/realisations/itgreen-bache-totem-rendu.webp" alt="" loading="lazy"></span>
       <span class="logos__img"><img src="assets/logos/itgreen.png" alt="" loading="lazy"></span>
       <span class="logos__name">ITGREEN</span>
       <span class="logos__desc" data-en="B2B IT refurbishment">Reconditionnement IT B2B</span>
@@ -228,8 +226,10 @@
         <li data-en="Automated weekly data report (Search Console, GA4, PostHog)">Rapport data hebdomadaire automatisé (Search Console, GA4, PostHog)</li>
         <li data-en="AI-assisted development: intranet, client area, time-tracking tool">Développement assisté par IA : intranet, espace client, outil de pointage</li>
       </ul>
-    </button>
-    <button type="button" class="logos__item" data-brand="pca9">
+        <span class="logos__cta"><span data-en="See the work">Voir les créations</span> <span aria-hidden="true">→</span></span>
+      </button>
+    <button type="button" class="logos__item logos__item--pca9" data-brand="pca9">
+        <span class="logos__cover" aria-hidden="true"><img src="assets/videos/pca9-bf-hero-poster.webp" alt="" loading="lazy"></span>
       <span class="logos__img"><img src="assets/logos/pca9.png" alt="" loading="lazy"></span>
       <span class="logos__name">PC@9</span>
       <span class="logos__desc" data-en="Refurbished tech store">Boutique de reconditionné</span>
@@ -241,8 +241,10 @@
         <li data-en="Full redesign of the in-store print collateral">Refonte complète des supports boutique (print)</li>
         <li data-en="SEO indexation unblocked on Google">Déblocage SEO indexation Google</li>
       </ul>
-    </button>
-    <button type="button" class="logos__item" data-brand="greenleo">
+        <span class="logos__cta"><span data-en="See the work">Voir les créations</span> <span aria-hidden="true">→</span></span>
+      </button>
+    <button type="button" class="logos__item logos__item--greenleo" data-brand="greenleo">
+        <span class="logos__cover" aria-hidden="true"><img src="assets/realisations/greenleo-ig-story-01-teaser.webp" alt="" loading="lazy"></span>
       <span class="logos__img"><img src="assets/logos/greenleo.png" alt="" loading="lazy"></span>
       <span class="logos__name">GreenLeo</span>
       <span class="logos__desc" data-en="PC rental for students">Location de PC pour étudiants</span>
@@ -253,8 +255,10 @@
         <li data-en="Meta, LinkedIn, Linktree and Astro website">Comptes Meta + LinkedIn + Linktree, site Astro greenleo.fr</li>
         <li data-en="Standalone QR codes, GA4 tracking">QR codes autonomes, tracking GA4</li>
       </ul>
-    </button>
-    <button type="button" class="logos__item" data-brand="abk">
+        <span class="logos__cta"><span data-en="See the work">Voir les créations</span> <span aria-hidden="true">→</span></span>
+      </button>
+    <button type="button" class="logos__item logos__item--abk" data-brand="abk">
+        <span class="logos__cover" aria-hidden="true"><img src="assets/realisations/abk-vue-ensemble.webp" alt="" loading="lazy"></span>
       <span class="logos__img"><img src="assets/logos/abk.png" alt="" loading="lazy"></span>
       <span class="logos__name">ABK Rénov'</span>
       <span class="logos__desc" data-en="My own brand · renovation">Ma marque · rénovation</span>
@@ -264,9 +268,10 @@
         <li data-en="Warranties section redesign">Refonte de la section garanties du site</li>
         <li data-en="Brand system and print materials aligned">Charte graphique et supports print alignés</li>
       </ul>
-    </button>
+        <span class="logos__cta"><span data-en="See the work">Voir les créations</span> <span aria-hidden="true">→</span></span>
+      </button>
   </div>
-  <p class="brands__hint" data-en="Hover a brand to see my missions, click to see my work.">Survolez une marque pour voir mes missions, cliquez pour voir mes créations.</p>
+  <p class="brands__hint" data-en="Click a brand to see all my work for it.">Cliquez sur une marque pour voir toutes mes créations.</p>
 </section>
 
 <!-- ============ CH 02 · PILOTER ============ -->
@@ -2185,10 +2190,10 @@
       requestAnimationFrame(raf);
     }
     raf();
-    document.querySelectorAll('a, button, [data-magnetic], .chip, .brand, .proof, .work, .timeline__item, .result').forEach(el => {
-      el.addEventListener('mouseenter', () => cursor.classList.add('is-hover'));
-      el.addEventListener('mouseleave', () => cursor.classList.remove('is-hover'));
-    });
+    // délégation : marche aussi pour les éléments créés après coup (anneau 3D, tuiles, stations)
+    const CIBLES = 'a, button, [data-magnetic], .chip, .brand, .proof, .work, .timeline__item, .result, .c3d-carte, .pd-tuile, .pm-station, .ec-mail__lecture';
+    document.addEventListener('mouseover', e => { cursor.classList.toggle('is-hover', !!e.target.closest(CIBLES)); });
+    document.addEventListener('mouseleave', () => cursor.classList.remove('is-hover'));
 
     document.querySelectorAll('.brand').forEach(card => {
       card.addEventListener('mousemove', e => {
@@ -2864,6 +2869,6 @@
 <script src="parcours-metro.js?v=1" defer></script>
 <script src="ecrire.js?v=2" defer></script>
 <script src="piloter-dash.js?v=1" defer></script>
-<script src="creer3d.js?v=2" defer></script>
+<script src="creer3d.js?v=4" defer></script>
 </body>
 </html>

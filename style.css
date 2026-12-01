@@ -5723,7 +5723,9 @@ html.pd-bloque { overflow: hidden; }
   .pd-tuile--large, .pd-tuile:last-child { grid-template-columns: minmax(0, 1fr) 40%; align-items: center; }
   .pd-tuile--large .pd-vis, .pd-tuile:last-child .pd-vis { order: 0; width: 100%; max-height: none; }
   .pd-tuile--large { padding: 16px 18px; }
-  .pd-chiffre { font-size: 26px; white-space: nowrap; }
+  .pd-chiffre { font-size: clamp(22px, 7vw, 28px); white-space: normal; text-wrap: balance; overflow-wrap: anywhere; }
+  .pd-tuile { min-width: 0; }
+  .pd-texte, .pd-titre { min-width: 0; max-width: 100%; }
   .pd-tuile--large .pd-chiffre { font-size: 44px; }
   .pd-legende { display: none; }
   .pd-titre, .pd-tuile--large .pd-titre { font-size: 14px; margin-top: 2px; }
@@ -5896,3 +5898,62 @@ html.pd-bloque { overflow: hidden; }
   .pm-carte { padding: 18px; border-radius: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .pm-carte.is-on, .pm-bagage__liste span.is-neuf { animation: none; } }
+
+/* ---------- Aujourd'hui : 4 cartes aux couleurs des marques ---------- */
+#aujourdhui .logos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; border: 0; margin-bottom: 0; }
+#aujourdhui .logos__item { --bg: #073034; --tx: #EAF7EF; --mu: rgba(234,247,239,.72); --c: #1ED760;
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 38%; grid-template-rows: auto auto auto 1fr auto; column-gap: 22px; align-items: start;
+  min-height: 330px; padding: 24px 0 22px 24px; border: 0; border-radius: 20px; overflow: hidden; background: var(--bg); color: var(--tx); text-align: left;
+  box-shadow: 0 24px 50px -34px rgba(16,26,23,.7); transition: transform .45s var(--ease-smooth), box-shadow .45s var(--ease-smooth); }
+#aujourdhui .logos__item:hover, #aujourdhui .logos__item:focus-visible { transform: translateY(-5px); box-shadow: 0 34px 60px -30px rgba(16,26,23,.75); background: var(--bg); }
+#aujourdhui .logos__item--pca9 { --bg: #012F51; --tx: #fff; --mu: rgba(255,255,255,.75); --c: #BDDB40; }
+#aujourdhui .logos__item--greenleo { --bg: #141414; --tx: #fff; --mu: rgba(255,255,255,.72); --c: #B8F04A; }
+#aujourdhui .logos__item--abk { --bg: #0F1418; --tx: #F7F6F6; --mu: rgba(247,246,246,.72); --c: #F28C00; }
+#aujourdhui .logos__img, #aujourdhui .logos__name, #aujourdhui .logos__desc, #aujourdhui .logos__missions, #aujourdhui .logos__cta { grid-column: 1; }
+#aujourdhui .logos__img { height: 34px; margin: 0 0 14px; }
+#aujourdhui .logos__img img { max-height: 34px; max-width: 140px; border-radius: 4px; }
+#aujourdhui .logos__item--abk .logos__img img { filter: brightness(0) invert(1); border-radius: 0; }
+#aujourdhui .logos__name { font-size: 28px; line-height: 1; color: var(--tx); }
+#aujourdhui .logos__desc { margin-top: 4px; font-size: 13px; letter-spacing: .04em; color: var(--c); }
+#aujourdhui .logos__missions { columns: auto; column-count: 1; grid-template-columns: none; position: static; display: block; opacity: 1; visibility: visible; transform: none; pointer-events: none; max-height: none; margin: 16px 0 0; padding: 0; list-style: none; background: none; box-shadow: none; border: 0; width: auto; }
+#aujourdhui .logos__missions li { position: relative; padding: 0 0 7px 16px; font-size: 13.5px; line-height: 1.35; color: var(--mu); background: none; border: 0; opacity: 1; transform: none; }
+#aujourdhui .logos__missions li::before { content: ""; position: absolute; left: 0; top: .5em; width: 7px; height: 7px; border-radius: 2px; background: var(--c); }
+#aujourdhui .logos__cta { align-self: end; margin-top: 10px; font-size: 14px; font-weight: 600; color: var(--c); }
+#aujourdhui .logos__cta span[aria-hidden] { display: inline-block; transition: transform .3s var(--ease-smooth); }
+#aujourdhui .logos__item:hover .logos__cta span[aria-hidden] { transform: translateX(4px); }
+#aujourdhui .logos__cover { grid-column: 2; grid-row: 1 / -1; align-self: stretch; margin: -24px 0 -22px; overflow: hidden; }
+#aujourdhui .logos__cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s var(--ease-smooth); }
+#aujourdhui .logos__item:hover .logos__cover img { transform: scale(1.05); }
+#aujourdhui .brands__hint { margin-top: 14px; }
+@media (max-width: 760px) {
+  #aujourdhui .logos { grid-template-columns: 1fr; gap: 12px; }
+  #aujourdhui .logos__item { grid-template-columns: 1fr; grid-template-rows: none; min-height: 0; padding: 0 20px 20px; border-radius: 16px; }
+  #aujourdhui .logos__cover { grid-column: 1; grid-row: 1; margin: 0 -20px 18px; height: 150px; }
+  #aujourdhui .logos__img, #aujourdhui .logos__name, #aujourdhui .logos__desc, #aujourdhui .logos__missions, #aujourdhui .logos__cta { grid-row: auto; }
+  #aujourdhui .logos__name { font-size: 24px; }
+}
+
+/* ---------- Contact : fin de site en vert foncé ---------- */
+.contact {
+  --ink: #EEF5F1; --ink-soft: rgba(238,245,241,.76); --ink-mute: rgba(238,245,241,.52);
+  --ink-line: rgba(255,255,255,.12); --ink-hairline: rgba(255,255,255,.26);
+  --accent: #7FBFA3; --paper: #16231F; --paper-2: rgba(255,255,255,.05);
+  background: radial-gradient(110% 80% at 20% 0%, #24392F 0%, #16231F 60%);
+  color: var(--ink);
+}
+.contact::before { opacity: .045; }
+.contact .italic { color: var(--accent); }
+.contact-form__field select { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%23EEF5F1' stroke-width='1.8'><path d='M1 1l5 5 5-5'/></svg>"); }
+.contact-form__field select option { color: #1F2F2B; }
+.contact-form__submit { background: #7FBFA3; border-color: #7FBFA3; color: #16231F; }
+.contact-form__submit:hover { background: #EEF5F1; border-color: #EEF5F1; color: #16231F; }
+.contact__card { transition: background .25s; }
+.contact__card:hover { background: rgba(255,255,255,.05); }
+.contact__card:hover .contact__picto { color: #EEF5F1; }
+
+/* Curseur : on garde le vrai curseur texte dans les champs du formulaire */
+@media (pointer: fine) { .has-cursor input, .has-cursor textarea, .has-cursor select { cursor: text !important; } .has-cursor select { cursor: pointer !important; } }
+.contact .bejka-peek__note { color: #E5483F; }
+@media (max-width: 720px) {
+  .bejka-peek__note { white-space: normal; width: 140px; text-align: right; font-size: 19px; top: 30%; margin-right: 8px; }
+}
