@@ -5583,7 +5583,8 @@ button.video-credits__soon:hover { color: var(--ink); padding-left: 8px; }
 }
 .chapter--sombre .chapter__title, .chapter--sombre .chapter__lead p { color: var(--ink); }
 .chapter--sombre .chapter__title .italic { color: var(--accent); }
-.chapter--sombre .maker__logo { padding: 6px 10px; border-radius: 8px; background: #EEF5F1; }
+.chapter--sombre .maker__logo img { border-radius: 6px; }
+.chapter--sombre .maker[data-brand="abk"] .maker__logo img { filter: brightness(0) invert(1); border-radius: 0; }
 .chapter--sombre .maker { border-radius: 12px; }
 .makers__titre { margin: 80px 0 16px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-mute); }
 .c3d { position: relative; margin: 0 calc(50% - 50vw); }
