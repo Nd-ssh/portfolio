@@ -5532,3 +5532,16 @@ button.video-credits__soon:hover { color: var(--ink); padding-left: 8px; }
   .bk-phones--quatre { flex-wrap: wrap; gap: 16px; }
   .bk-phones--quatre .bk-phone--video { flex: 0 0 calc(50% - 8px); max-width: none; }
 }
+
+/* TikTok Shop : fiches produits au format des cartes de la boutique */
+.tts-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 32px; padding: 24px; background: #f1f1f2; border-radius: 16px; }
+.tts-card { background: #fff; border-radius: 8px; overflow: hidden; font-family: "Inter", system-ui, sans-serif; color: #161823; box-shadow: 0 1px 2px rgba(22,24,35,.06); }
+.tts-card__img { aspect-ratio: 1 / 1; background: #fff; }
+.tts-card__img img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.tts-card__body { padding: 10px 12px 12px; }
+.tts-card__title { margin: 0; font-size: 14px; line-height: 1.35; font-weight: 400; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.7em; }
+.tts-card__foot { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 8px; }
+.tts-card__price { color: #fe2c55; font-weight: 700; font-size: 20px; letter-spacing: -.01em; }
+.tts-card__price small { font-size: 13px; font-weight: 700; }
+.tts-card__sold { color: #8a8b91; font-size: 12px; white-space: nowrap; }
+@media (max-width: 640px) { .tts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 12px; gap: 8px; } }

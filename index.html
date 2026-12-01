@@ -34,7 +34,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,600;1,9..144,900&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@600&display=swap" onload="this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,600;1,9..144,900&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@600&display=swap"></noscript>
 <link rel="preload" as="image" href="assets/realisations/enderjeta-portrait-v2.jpg">
-<link rel="stylesheet" href="style.css?v=90">
+<link rel="stylesheet" href="style.css?v=91">
 
 <!-- Mesure d'audience : PostHog sans cookie (persistance en mémoire), chargé après idle, avec enregistrement anonyme des visites (tout ce qui est tapé dans les champs est masqué). Pas de bandeau nécessaire. -->
 <script>
@@ -1305,19 +1305,28 @@
             <figcaption data-en="Mini-vlog, 26 s">Mini-vlog, 26 s</figcaption>
           </figure>
         </div>
-        <div class="bk-row bk-row--many" style="margin-top:32px">
-          <figure class="work bk-tile" style="--r:1.000">
-            <div class="bk-mat"><img loading="lazy" src="assets/realisations/pca9-tts-wyse.webp" alt="Fiche TikTok Shop : Dell Wyse 3040" data-alt-en="TikTok Shop listing: Dell Wyse 3040"></div>
-            <figcaption data-en="Dell Wyse 3040 · €30 · 9,353 views">Dell Wyse 3040 · 30 € · 9 353 vues</figcaption>
-          </figure>
-          <figure class="work bk-tile" style="--r:1.000">
-            <div class="bk-mat"><img loading="lazy" src="assets/realisations/pca9-tts-7410.webp" alt="Fiche TikTok Shop : Dell Latitude 7410" data-alt-en="TikTok Shop listing: Dell Latitude 7410"></div>
-            <figcaption data-en="Dell Latitude 7410 · €240 · 1,059 views">Dell Latitude 7410 · 240 € · 1 059 vues</figcaption>
-          </figure>
-          <figure class="work bk-tile" style="--r:1.000">
-            <div class="bk-mat"><img loading="lazy" src="assets/realisations/pca9-tts-3190.webp" alt="Fiche TikTok Shop : Dell Latitude 3190" data-alt-en="TikTok Shop listing: Dell Latitude 3190"></div>
-            <figcaption data-en="Dell Latitude 3190 · €130 · 1,263 views">Dell Latitude 3190 · 130 € · 1 263 vues</figcaption>
-          </figure>
+        <div class="tts-grid">
+          <article class="tts-card">
+            <div class="tts-card__img"><img loading="lazy" src="assets/realisations/pca9-tts-wyse.webp" alt="Occasion Dell Wyse 3040 Thin Client Garantie"></div>
+            <div class="tts-card__body">
+              <p class="tts-card__title">Occasion Dell Wyse 3040 Thin Client Garantie</p>
+              <div class="tts-card__foot"><span class="tts-card__price">30<small>,00 €</small></span><span class="tts-card__sold" data-en="1 sold">1 vendu</span></div>
+            </div>
+          </article>
+          <article class="tts-card">
+            <div class="tts-card__img"><img loading="lazy" src="assets/realisations/pca9-tts-7410.webp" alt="Occasion Dell Latitude 7410 14" Full HD i5 10210U 16 Go SSD NVMe 256 Go Windows 11 Pro Reconditionné par le vendeur"></div>
+            <div class="tts-card__body">
+              <p class="tts-card__title">Occasion Dell Latitude 7410 14" Full HD i5 10210U 16 Go SSD NVMe 256 Go Windows 11 Pro Reconditionné par le vendeur</p>
+              <div class="tts-card__foot"><span class="tts-card__price">240<small>,00 €</small></span></div>
+            </div>
+          </article>
+          <article class="tts-card">
+            <div class="tts-card__img"><img loading="lazy" src="assets/realisations/pca9-tts-3190.webp" alt="Occasion Dell Latitude 3190 2 en 1 tactile 360° 11,6" Pentium Silver N5030 8 Go SSD 128 Go Windows 10 Pro Reconditionné par le vendeur"></div>
+            <div class="tts-card__body">
+              <p class="tts-card__title">Occasion Dell Latitude 3190 2 en 1 tactile 360° 11,6" Pentium Silver N5030 8 Go SSD 128 Go Windows 10 Pro Reconditionné par le vendeur</p>
+              <div class="tts-card__foot"><span class="tts-card__price">130<small>,00 €</small></span><span class="tts-card__sold" data-en="2 sold">2 vendus</span></div>
+            </div>
+          </article>
         </div>
         <div class="bk-row bk-row--many" style="margin-top:32px">
           <figure class="work bk-tile" style="--r:1.778">
