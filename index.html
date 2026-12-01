@@ -34,7 +34,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,600;1,9..144,900&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@600&display=swap" onload="this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,600;1,9..144,900&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@600&display=swap"></noscript>
 <link rel="preload" as="image" href="assets/realisations/enderjeta-portrait-v2.jpg">
-<link rel="stylesheet" href="style.css?v=93">
+<link rel="stylesheet" href="style.css?v=94">
 
 <!-- Mesure d'audience : PostHog sans cookie (persistance en mémoire), chargé après idle, avec enregistrement anonyme des visites (tout ce qui est tapé dans les champs est masqué). Pas de bandeau nécessaire. -->
 <script>
@@ -431,7 +431,7 @@
 </section>
 
 <!-- ============ CH 03 · CRÉER ============ -->
-<section class="chapter chapter--creer reveal" id="creer">
+<section class="chapter chapter--creer chapter--sombre reveal" id="creer">
   <div class="chapter__head">
     <span class="chapter__num" aria-hidden="true">03</span>
     <div class="chapter__head-text">
@@ -448,6 +448,18 @@
     </p>
   </div>
 
+  <div class="c3d" aria-roledescription="carrousel" aria-label="Créations">
+    <div class="c3d-filtres" id="c3d-filtres" role="group" aria-label="Filtrer par marque"></div>
+    <div class="c3d-scene" id="c3d-scene" tabindex="0"><div class="c3d-anneau"></div></div>
+    <div class="c3d-commandes">
+      <button type="button" id="c3d-prec" aria-label="Précédent">←</button>
+      <div class="c3d-compteur" id="c3d-compteur" aria-live="polite"></div>
+      <button type="button" id="c3d-suiv" aria-label="Suivant">→</button>
+    </div>
+    <p class="c3d-aide" data-en="Drag to rotate · click a piece to bring it forward · open the carousels, flip the print">Glissez pour faire tourner · cliquez sur une création pour l'amener devant · feuilletez les carrousels, retournez le print</p>
+  </div>
+
+  <p class="makers__titre" data-en="All the work, brand by brand">Toutes les créations, marque par marque</p>
   <div class="makers">
       <button type="button" class="maker" data-brand="itgreen">
         <span class="maker__logo"><img src="assets/logos/itgreen.png" alt="" loading="lazy"></span>
@@ -2877,5 +2889,6 @@
   io.observe(p);
 })();
 </script>
+<script src="creer3d.js?v=1" defer></script>
 </body>
 </html>

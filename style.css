@@ -5571,3 +5571,59 @@ button.video-credits__soon:hover { color: var(--ink); padding-left: 8px; }
 .bk-outils ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .bk-outils li { padding: 5px 12px; border-radius: 99px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); color: #fff; font-size: 13px; line-height: 18px; }
 @media (max-width: 640px) { .bk-outils { grid-template-columns: 1fr; gap: 6px; } .bk-outils__cat { line-height: 1.3; } }
+
+/* ---------- Créer : section sombre + anneau 3D ---------- */
+.chapter--sombre {
+  --ink: #EEF5F1; --ink-soft: rgba(238,245,241,.74); --ink-mute: rgba(238,245,241,.5);
+  --ink-line: rgba(255,255,255,.1); --ink-hairline: rgba(255,255,255,.22);
+  --paper-2: rgba(255,255,255,.05); --paper-3: rgba(255,255,255,.1);
+  --accent: #7FBFA3; --accent-soft: rgba(127,191,163,.16);
+  position: relative; color: var(--ink);
+  background: radial-gradient(120% 70% at 50% 0%, #24392F 0%, #16231F 62%);
+}
+.chapter--sombre .chapter__title, .chapter--sombre .chapter__lead p { color: var(--ink); }
+.chapter--sombre .chapter__title .italic { color: var(--accent); }
+.chapter--sombre .maker__logo { padding: 6px 10px; border-radius: 8px; background: #EEF5F1; }
+.chapter--sombre .maker { border-radius: 12px; }
+.makers__titre { margin: 80px 0 16px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-mute); }
+.c3d { position: relative; margin: 0 calc(50% - 50vw); }
+.c3d-filtres { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 0 20px; }
+.c3d-filtres button { font: 500 13px var(--font-body); color: var(--ink-soft); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 99px; padding: 8px 16px; cursor: pointer; transition: background .2s, color .2s; }
+.c3d-filtres button:hover { background: rgba(255,255,255,.12); }
+.c3d-filtres button.on { background: #EEF5F1; color: #16231F; border-color: #EEF5F1; }
+.c3d-scene { position: relative; height: 640px; margin-top: 16px; perspective: 1700px; perspective-origin: 50% 40%; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; outline: none; }
+.c3d-scene.is-drag { cursor: grabbing; }
+.c3d-scene:focus-visible { outline: 2px solid var(--accent); outline-offset: -8px; border-radius: 16px; }
+.c3d-anneau { position: absolute; left: 50%; top: 46%; transform-style: preserve-3d; will-change: transform; }
+.c3d-carte { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
+.c3d-cadre { position: relative; width: 100%; height: 100%; border-radius: 16px; overflow: hidden; background: #0d1512; box-shadow: 0 30px 60px -20px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.07); transition: transform .5s var(--ease-smooth), box-shadow .5s; }
+.c3d-carte.is-front .c3d-cadre { transform: scale(1.12); box-shadow: 0 40px 80px -20px rgba(0,0,0,.75), 0 0 0 1px rgba(127,191,163,.5); }
+.c3d-carte img, .c3d-carte video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; -webkit-user-drag: none; }
+.c3d-legende { position: absolute; left: 50%; width: 320px; margin-left: -160px; top: calc(100% + 26px); text-align: center; opacity: 0; transform: translateY(-6px); transition: opacity .35s, transform .35s; pointer-events: none; }
+.c3d-carte.is-front .c3d-legende { opacity: 1; transform: none; }
+.c3d-legende b { display: block; font-family: var(--font-display); font-weight: 600; font-size: 19px; color: #fff; }
+.c3d-legende span { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.c3d-badge { position: absolute; top: 10px; left: 10px; z-index: 3; display: flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 99px; background: rgba(10,18,15,.62); backdrop-filter: blur(6px); color: #fff; font-size: 11px; font-weight: 600; letter-spacing: .04em; }
+.c3d-badge svg { width: 11px; height: 11px; }
+.c3d-slides { display: flex; height: 100%; transition: transform .45s var(--ease-smooth); }
+.c3d-slides img { flex: 0 0 100%; }
+.c3d-nav { position: absolute; top: 50%; z-index: 4; width: 34px; height: 34px; margin-top: -17px; border-radius: 50%; border: 0; background: rgba(255,255,255,.92); color: #16231F; font-size: 18px; line-height: 34px; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .25s; }
+.c3d-nav--g { left: 10px; } .c3d-nav--d { right: 10px; }
+.c3d-carte.is-front .c3d-nav { opacity: 1; pointer-events: auto; }
+.c3d-points { position: absolute; bottom: 10px; left: 0; right: 0; z-index: 3; display: flex; justify-content: center; gap: 5px; }
+.c3d-points i { width: 6px; height: 6px; border-radius: 99px; background: rgba(255,255,255,.55); transition: width .3s, background .3s; }
+.c3d-points i.on { width: 16px; background: #fff; }
+.c3d-carte--flip .c3d-cadre { overflow: visible; background: transparent; box-shadow: none; }
+.c3d-flip { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .8s var(--ease-smooth); }
+.c3d-flip.is-tourne { transform: rotateY(180deg); }
+.c3d-flip img { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; object-fit: contain; border-radius: 12px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.6); }
+.c3d-flip img + img { transform: rotateY(180deg); }
+.c3d-astuce { position: absolute; bottom: 10px; left: 50%; z-index: 3; transform: translateX(-50%); white-space: nowrap; padding: 5px 11px; border-radius: 99px; background: rgba(255,255,255,.92); color: #16231F; font-size: 11px; font-weight: 600; opacity: 0; transition: opacity .3s; }
+.c3d-carte.is-front .c3d-astuce { opacity: 1; }
+.c3d-commandes { display: flex; justify-content: center; align-items: center; gap: 18px; margin-top: 30px; }
+.c3d-commandes button { width: 50px; height: 50px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25); background: transparent; color: #fff; font-size: 20px; cursor: pointer; transition: background .2s, color .2s; }
+.c3d-commandes button:hover { background: #fff; color: #16231F; }
+.c3d-compteur { min-width: 70px; text-align: center; font-family: var(--font-display); font-size: 15px; color: var(--ink-mute); }
+.c3d-compteur b { color: #fff; font-size: 22px; }
+.c3d-aide { margin: 14px 0 0; text-align: center; font-size: 12px; color: var(--ink-mute); }
+@media (max-width: 760px) { .c3d-scene { height: 480px; perspective: 1100px; } .c3d-legende b { font-size: 16px; } }
