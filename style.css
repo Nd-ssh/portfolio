@@ -5973,3 +5973,7 @@ html.pd-bloque { overflow: hidden; }
 .lg-niveau i { width: 18px; height: 6px; border-radius: 99px; background: color-mix(in srgb, var(--c) 18%, transparent); }
 .lg-niveau i.on { background: var(--c); }
 @media (max-width: 760px) { .langues--bulles ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; } .lg-bulle { font-size: 22px; padding: 14px 14px 16px; } }
+
+/* Accueil : compteur de la photo à gratter */
+.scratch-compteur { margin: 10px 0 0; min-height: 1.2em; text-align: center; font-family: 'Caveat', cursive; font-weight: 600; font-size: 22px; line-height: 1.1; color: var(--rouge, #C41A1F); opacity: 0; transform: translateY(-4px); transition: opacity .4s, transform .4s var(--ease-smooth); }
+.scratch-compteur.is-on { opacity: 1; transform: none; }

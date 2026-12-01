@@ -34,7 +34,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,600;1,9..144,900&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@600&display=swap" onload="this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,600;1,9..144,900&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@600&display=swap"></noscript>
 <link rel="preload" as="image" href="assets/realisations/enderjeta-portrait-v2.jpg">
-<link rel="stylesheet" href="style.css?v=113">
+<link rel="stylesheet" href="style.css?v=114">
 
 <!-- Mesure d'audience : PostHog sans cookie (persistance en mémoire), chargé après idle, avec enregistrement anonyme des visites (tout ce qui est tapé dans les champs est masqué). Pas de bandeau nécessaire. -->
 <script>
@@ -143,7 +143,7 @@
         <span class="hero__title-italic">SAHITAJ.</span>
       </h1>
 
-      <p class="hero__tagline" data-en='<em class="italic">Marketing</em> and <em class="italic">digital projects</em> manager at ITGREEN. I run the communication of 3 brands, from print to SEO: websites, content, emailing, print, data. Looking for a communication and marketing role.'>Responsable <em class="italic">marketing</em> et <em class="italic">projets digitaux</em> chez ITGREEN. Je pilote la com de 3 marques, du print au SEO : sites, contenus, emailing, supports imprimés, data. Je cherche un poste en communication et marketing.</p>
+      <p class="hero__tagline" data-en='<em class="italic">Marketing</em> and <em class="italic">digital projects</em> manager at ITGREEN. I run the communication of 3 brands, from print to SEO, and I am looking for a communication and marketing role.'>Responsable <em class="italic">marketing</em> et <em class="italic">projets digitaux</em> chez ITGREEN. Je pilote la com de 3 marques, du print au SEO, et je cherche un poste en communication et marketing.</p>
 
       <blockquote class="hero__quote" data-en="I can go from a print brief to an SEO audit in the same day. What interests me is the link between the two: why we make a piece, and what we expect from it.">Je peux passer d'un brief print à un audit SEO dans la même journée. Ce qui m'intéresse, c'est le lien entre les deux : pourquoi on fait un support, et ce qu'on en attend.</blockquote>
 
@@ -171,16 +171,16 @@
     <div class="hero__foot">
       <div class="hero__stats">
         <div>
-          <strong>×4,5</strong>
-          <span data-en="weekly page views<br>after the SEO overhaul">pages vues par semaine<br>après la refonte SEO</span>
+          <strong>19&nbsp;000+</strong>
+          <span data-en="TikTok views in 5 days<br>for the PC@9 Black Friday">vues TikTok en 5 jours<br>pour le Black Friday PC@9</span>
         </div>
         <div>
-          <strong>8,3&nbsp;%</strong>
-          <span data-en="click rate on the<br>local authorities emailing">de clics sur l'emailing<br>collectivités</span>
+          <strong>6</strong>
+          <span data-en="brands, from IT<br>to culture">marques, de l'IT<br>à la culture</span>
         </div>
         <div>
-          <strong>3</strong>
-          <span data-en="brands managed<br>in parallel">marques pilotées<br>en parallèle</span>
+          <strong>4</strong>
+          <span data-en="languages<br>spoken">langues<br>parlées</span>
         </div>
       </div>
     </div>
@@ -2588,6 +2588,21 @@
   skip.type = 'button';
   skip.className = 'scratch__skip';
   box.append(under, cv, dots, skip);
+  // Compteur discret sous la photo : il apparaît après la première création découverte
+  const compteur = document.createElement('p');
+  compteur.className = 'scratch-compteur';
+  compteur.setAttribute('aria-live', 'polite');
+  box.after(compteur);
+  const TOTAL = SLIDES.length - 1;
+  const majCompteur = () => {
+    const n = Math.min(revealed, TOTAL);
+    if (!n) { compteur.textContent = ''; return; }
+    compteur.classList.add('is-on');
+    compteur.textContent = n >= TOTAL
+      ? (isEn() ? 'All ' + TOTAL + ' pieces found!' : 'Les ' + TOTAL + ' créations découvertes !')
+      : (isEn() ? n + ' of ' + TOTAL + ' pieces found' : n + ' création' + (n > 1 ? 's' : '') + ' découverte' + (n > 1 ? 's' : '') + ' sur ' + TOTAL);
+  };
+  document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => setTimeout(majCompteur, 0)));
   const ctx = cv.getContext('2d');
 
   let cur = 0, done = false, busy = false, w = 0, h = 0, dpr = 1, started = 0, revealed = 0, lastPw = 0, lastPh = 0;
@@ -2656,6 +2671,7 @@
     cv.classList.add('is-done');
     if (caption) caption.classList.add('is-swap');
     if (++revealed === 1 && note) note.classList.add('is-gone');
+    majCompteur();
     setTimeout(() => {
       cur = (cur + 1) % SLIDES.length;
       cv.style.transition = 'none';
