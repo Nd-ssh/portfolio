@@ -5533,15 +5533,32 @@ button.video-credits__soon:hover { color: var(--ink); padding-left: 8px; }
   .bk-phones--quatre .bk-phone--video { flex: 0 0 calc(50% - 8px); max-width: none; }
 }
 
-/* TikTok Shop : fiches produits au format des cartes de la boutique */
-.tts-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 32px; padding: 24px; background: #f1f1f2; border-radius: 16px; }
-.tts-card { background: #fff; border-radius: 8px; overflow: hidden; font-family: "Inter", system-ui, sans-serif; color: #161823; box-shadow: 0 1px 2px rgba(22,24,35,.06); }
-.tts-card__img { aspect-ratio: 1 / 1; background: #fff; }
-.tts-card__img img { width: 100%; height: 100%; object-fit: contain; display: block; }
-.tts-card__body { padding: 10px 12px 12px; }
-.tts-card__title { margin: 0; font-size: 14px; line-height: 1.35; font-weight: 400; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.7em; }
-.tts-card__foot { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 8px; }
-.tts-card__price { color: #fe2c55; font-weight: 700; font-size: 20px; letter-spacing: -.01em; }
-.tts-card__price small { font-size: 13px; font-weight: 700; }
-.tts-card__sold { color: #8a8b91; font-size: 12px; white-space: nowrap; }
-@media (max-width: 640px) { .tts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 12px; gap: 8px; } }
+/* TikTok Shop : fiches produits telles qu'elles s'affichent dans l'appli */
+.tts-phones { margin-top: 32px; justify-content: center; background: #f1f1f2; }
+.sheet .bk .tts-phone { width: clamp(240px, 23vw, 290px); max-width: none; flex: none; }
+.sheet .bk .tts-phone .bk-phone__body { aspect-ratio: 9 / 19.5; }
+.tts-pdp { position: absolute; inset: 8px; border-radius: 21px; overflow: hidden; background: #fff; container-type: inline-size; font-family: "Inter", system-ui, sans-serif; color: #161823; text-align: left; }
+.tts-pdp svg { width: 1.25em; height: 1.25em; flex: none; }
+.tts-pdp p { margin: 0; }
+.tts-pdp__tabs { display: flex; gap: 1cqw; margin: 9cqw 5cqw 2.5cqw; padding: 1cqw; background: #f1f1f2; border-radius: 99px; font-size: 4.2cqw; font-weight: 600; }
+.tts-pdp__tabs span { flex: 1; display: flex; align-items: center; justify-content: center; gap: 1.5cqw; padding: 1.8cqw 0; border-radius: 99px; color: #8a8b91; }
+.tts-pdp__tabs .on { background: #fff; color: #161823; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.tts-pdp__img { position: relative; aspect-ratio: 1 / 1; background: #eee; }
+.sheet .bk .tts-pdp__img img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 0; }
+.tts-pdp__dots { position: absolute; left: 0; right: 0; bottom: 3cqw; display: flex; justify-content: center; gap: 1.4cqw; }
+.tts-pdp__dots i { width: 1.6cqw; height: 1.6cqw; border-radius: 99px; background: rgba(255,255,255,.75); }
+.tts-pdp__dots i.on { width: 4.6cqw; background: #161823; }
+.tts-pdp__info { padding: 4cqw 5cqw 4.5cqw; }
+.tts-pdp__price { font-size: 8.6cqw; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
+.tts-pdp__title { margin-top: 1.5cqw !important; font-size: 4.9cqw; font-weight: 700; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tts-pdp__label { margin-top: 3.5cqw !important; font-size: 3.8cqw; font-weight: 700; }
+.tts-pdp__chip { display: inline-block; margin-top: 2cqw; padding: 1.8cqw 4cqw; border: 1px solid #d0d1d3; border-radius: 2cqw; font-size: 3.6cqw; }
+.tts-pdp__about { border-top: 2.5cqw solid #f1f1f2; padding: 4cqw 5cqw 20cqw; }
+.tts-pdp__h { font-size: 5cqw; font-weight: 700; }
+.tts-pdp__row { display: flex; align-items: center; justify-content: space-between; }
+.tts-pdp__desc { margin-top: 2cqw !important; font-size: 3.7cqw; line-height: 1.45; color: #2f3036; }
+.tts-pdp__bar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 2cqw; padding: 2.5cqw 3cqw 5cqw; background: #fff; border-top: 1px solid #ececed; font-size: 3.6cqw; font-weight: 600; }
+.tts-pdp__ic { display: flex; width: 8cqw; justify-content: center; color: #161823; font-size: 5cqw; }
+.tts-pdp__btn { flex: 1; text-align: center; padding: 3cqw 0; border-radius: 2cqw; background: #f1f1f2; white-space: nowrap; }
+.tts-pdp__btn--buy { background: #fe2c55; color: #fff; }
+@media (max-width: 640px) { .tts-phones { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; } .sheet .bk .tts-phone { flex: 0 0 72%; width: auto; } }
