@@ -5626,4 +5626,4 @@ button.video-credits__soon:hover { color: var(--ink); padding-left: 8px; }
 .c3d-compteur { min-width: 70px; text-align: center; font-family: var(--font-display); font-size: 15px; color: var(--ink-mute); }
 .c3d-compteur b { color: #fff; font-size: 22px; }
 .c3d-aide { margin: 14px 0 0; text-align: center; font-size: 12px; color: var(--ink-mute); }
-@media (max-width: 760px) { .c3d-scene { height: 480px; perspective: 1100px; } .c3d-legende b { font-size: 16px; } }
+@media (max-width: 760px) { .c3d-scene { height: 470px; perspective: 1100px; } .c3d-carte.is-front .c3d-cadre { transform: scale(1.04); } .c3d-legende { width: 280px; margin-left: -140px; top: calc(100% + 18px); } .c3d-legende b { font-size: 16px; } }

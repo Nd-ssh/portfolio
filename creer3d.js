@@ -60,7 +60,8 @@
     const items = ITEMS.filter(x => filtre === 'tout' || x.m === filtre);
     const petit = innerWidth < 760;
     const H = petit ? 320 : 450, gap = petit ? 40 : 70;
-    const larg = items.map(x => Math.min(H * x.r, H * 1.7));
+    const maxW = petit ? Math.min(innerWidth * 0.72, 340) : H * 1.7;
+    const larg = items.map(x => Math.min(H * x.r, maxW));
     const tot = larg.reduce((a, b) => a + b + gap, 0);
     RAYON = Math.max(tot / (2 * Math.PI), petit ? 260 : 430);
     let acc = 0;
