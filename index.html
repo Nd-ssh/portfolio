@@ -34,7 +34,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,600;1,9..144,900&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@600&display=swap" onload="this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,600;1,9..144,900&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@600&display=swap"></noscript>
 <link rel="preload" as="image" href="assets/realisations/enderjeta-portrait-v2.jpg">
-<link rel="stylesheet" href="style.css?v=112">
+<link rel="stylesheet" href="style.css?v=113">
 
 <!-- Mesure d'audience : PostHog sans cookie (persistance en mémoire), chargé après idle, avec enregistrement anonyme des visites (tout ce qui est tapé dans les champs est masqué). Pas de bandeau nécessaire. -->
 <script>
@@ -763,28 +763,33 @@
     <p data-en="Alongside my studies and internships, I worked as a sales assistant at Mango Rivétoile, at Domino&#39;s Pizza, as a waitress at the Parc des Expo restaurant in Nancy and as a dishwasher at Chez L&#39;Jeannot. These jobs gave me a real sense of customer service and the ability to keep up a steady pace under pressure.">En parallèle des études et des stages, j&#39;ai travaillé comme vendeuse chez Mango à Rivétoile, chez Domino&#39;s Pizza, comme serveuse au restaurant du Parc des Expo à Nancy et comme plongeuse Chez L&#39;Jeannot. Ces expériences m&#39;ont donné un vrai sens du service client et l&#39;habitude de garder un rythme soutenu sous pression.</p>
   </div>
   <!-- Langues -->
-  <div class="langues">
+  <div class="langues langues--bulles">
     <h3 class="langues__title" data-en='I speak <span class="italic">four languages</span>.'>Je parle <span class="italic">quatre langues</span>.</h3>
+    <p class="langues__aparte" data-en="And sometimes all four in the same sentence.">Et parfois, les quatre dans la même phrase.</p>
     <ul>
-      <li>
+      <li class="lg" style="--c:#3F6F63">
+        <span class="lg-bulle" lang="fr">Bonjour</span>
         <span class="lang-name" data-en="French">Français</span>
         <em class="lang-level" data-en="Native">Natif</em>
-        <div class="lang-bar" aria-hidden="true"><i data-pct="100"></i></div>
+        <span class="lg-niveau" role="img" aria-label="5 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
       </li>
-      <li>
+      <li class="lg" style="--c:#3E7CB1">
+        <span class="lg-bulle" lang="en">Hello</span>
         <span class="lang-name" data-en="English">Anglais</span>
         <em class="lang-level" data-en="C1 · fluent">C1 · courant</em>
-        <div class="lang-bar" aria-hidden="true"><i data-pct="90"></i></div>
+        <span class="lg-niveau" role="img" aria-label="4 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>
       </li>
-      <li>
+      <li class="lg" style="--c:#E39A2D">
+        <span class="lg-bulle" lang="de">Hallo</span>
         <span class="lang-name" data-en="German">Allemand</span>
         <em class="lang-level" data-en="A2 · basics">A2 · notions</em>
-        <div class="lang-bar" aria-hidden="true"><i data-pct="30"></i></div>
+        <span class="lg-niveau" role="img" aria-label="2 / 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
       </li>
-      <li>
+      <li class="lg" style="--c:#D8453B">
+        <span class="lg-bulle" lang="sq">Përshëndetje</span>
         <span class="lang-name" data-en="Albanian">Albanais</span>
         <em class="lang-level" data-en="Native">Natif</em>
-        <div class="lang-bar" aria-hidden="true"><i data-pct="100"></i></div>
+        <span class="lg-niveau" role="img" aria-label="5 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
       </li>
     </ul>
   </div>
