@@ -2160,33 +2160,9 @@
   if (cursor && dot && hasFinePointer) {
     document.documentElement.classList.add('has-cursor');
     let mx = -100, my = -100, cx = -100, cy = -100;
-    let lastSparkleAt = 0;
-    const sparkleLayer = document.createElement('div');
-    sparkleLayer.className = 'sparkle-layer';
-    sparkleLayer.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(sparkleLayer);
-    const spawnSparkle = (x, y) => {
-      const s = document.createElement('span');
-      s.className = 'sparkle';
-      const jx = (Math.random() - 0.5) * 18;
-      const jy = (Math.random() - 0.5) * 18;
-      const drift = (Math.random() - 0.5) * 24;
-      const size = 3 + Math.random() * 3;
-      s.style.setProperty('--sx', (x + jx) + 'px');
-      s.style.setProperty('--sy', (y + jy) + 'px');
-      s.style.setProperty('--drift', drift + 'px');
-      s.style.setProperty('--size', size + 'px');
-      sparkleLayer.appendChild(s);
-      s.addEventListener('animationend', () => s.remove(), { once: true });
-    };
     document.addEventListener('mousemove', (e) => {
       mx = e.clientX; my = e.clientY;
       dot.style.transform = 'translate3d(' + mx + 'px, ' + my + 'px, 0)';
-      const now = performance.now();
-      if (now - lastSparkleAt > 90) {
-        lastSparkleAt = now;
-        spawnSparkle(mx, my);
-      }
     });
     function raf(){
       cx += (mx - cx) * 0.14;
@@ -2552,16 +2528,11 @@
   const note = document.querySelector('.scratch-note');
   const SLIDES = [
     { src: 'assets/realisations/enderjeta-portrait-v2.jpg', y: 0.22, fr: 'Enderjeta · Strasbourg 2026', en: 'Enderjeta · Strasbourg 2026' },
-    { src: 'assets/realisations/itgreen-bache-totem-rendu.webp', y: 0.62, fr: 'Bâche et totem · ITGREEN', en: 'Banner and totem · ITGREEN' },
-    // Mises en situation (format 4:5, comme le cadre) composées à partir des vraies créations
-    { src: 'assets/gratter/situation-ig.webp', fr: 'Instagram · GreenLeo', en: 'Instagram · GreenLeo' },
-    { src: 'assets/gratter/situation-abk.webp', fr: "Site abkrenov.fr · ABK Rénov'", en: "abkrenov.fr website · ABK Rénov'" },
-    { src: 'assets/gratter/situation-li.webp', fr: 'Carrousel LinkedIn · ITGREEN', en: 'LinkedIn carousel · ITGREEN' },
-    { src: 'assets/gratter/situation-rue.webp', fr: 'Affiche en situation · GreenLeo', en: 'Poster mock-up · GreenLeo' },
     { src: 'assets/gratter/situation-kit.webp', fr: 'Kit boutique · PC@9', en: 'Shop kit · PC@9' },
-    { src: 'assets/gratter/situation-erhart.webp', fr: 'Flyer, cartes et Instagram · Erhart & Fils', en: 'Flyer, cards and Instagram · Erhart & Fils' },
-    { src: 'assets/realisations/erhart-cuisine-1.webp', y: 0.5, fr: 'Cuisine sur mesure · Erhart & Fils', en: 'Bespoke kitchen · Erhart & Fils' },
-    { src: 'assets/realisations/preo-post-emilie-simon.webp', fit: 'contain', fr: 'Post concert · Le PréO Scène', en: 'Concert post · Le PréO Scène' }
+    { src: 'assets/gratter/situation-ig.webp', fr: 'Instagram · GreenLeo', en: 'Instagram · GreenLeo' },
+    { src: 'assets/gratter/situation-li.webp', fr: 'Carrousel LinkedIn · ITGREEN', en: 'LinkedIn carousel · ITGREEN' },
+    { src: 'assets/gratter/situation-abk.webp', fr: "Site abkrenov.fr · ABK Rénov'", en: "abkrenov.fr website · ABK Rénov'" },
+    { src: 'assets/gratter/situation-erhart.webp', fr: 'Flyer, cartes et Instagram · Erhart & Fils', en: 'Flyer, cards and Instagram · Erhart & Fils' }
   ];
   // Marges autour d'une création entière (en part du cadre) ; plus de place en bas pour la légende
   const PAD = { x: 0.09, top: 0.08, bottom: 0.15 };
