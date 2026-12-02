@@ -105,7 +105,7 @@
   let drag = false, x0 = 0, r0 = 0, dernX = 0, dernT = 0, bouge = 0, repos = performance.now(), survol = false, visible = false;
   scene.addEventListener('pointerdown', e => {
     if (e.target.closest('.c3d-nav')) return;
-    sens = e.pointerType === 'touch' ? 0.0022 : 0.0034; tactile = e.pointerType === 'touch';
+    const pas = 2 * Math.PI / Math.max(cartes.length, 1); sens = pas / (e.pointerType === 'touch' ? 170 : 220); tactile = e.pointerType === 'touch';
     drag = true; bouge = 0; x0 = dernX = e.clientX; r0 = rot; dernT = performance.now(); vit = 0;
     scene.classList.add('is-drag');
   });
