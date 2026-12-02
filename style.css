@@ -5977,3 +5977,7 @@ html.pd-bloque { overflow: hidden; }
 /* Accueil : compteur de la photo à gratter */
 .scratch-compteur { margin: 10px 0 0; min-height: 1.2em; text-align: center; font-family: 'Caveat', cursive; font-weight: 600; font-size: 22px; line-height: 1.1; color: var(--rouge, #C41A1F); opacity: 0; transform: translateY(-4px); transition: opacity .4s, transform .4s var(--ease-smooth); }
 .scratch-compteur.is-on { opacity: 1; transform: none; }
+
+/* Créer : étiquette de type réduite à une petite icône, pour ne pas cacher le visuel */
+.c3d-badge { top: 8px; left: 8px; width: 24px; height: 24px; padding: 0; justify-content: center; gap: 0; border-radius: 50%; background: rgba(10,18,15,.45); opacity: .85; }
+.c3d-badge svg { width: 11px; height: 11px; }

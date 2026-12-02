@@ -77,7 +77,7 @@
       else if (it.t === 'slides') inner = `<div class="c3d-slides">${it.imgs.map((s, k) => `<img data-src="${s}" alt="${titre}, ${k + 1}/${it.imgs.length}" decoding="async" draggable="false">`).join('')}</div><button type="button" class="c3d-nav c3d-nav--g" data-d="-1" aria-label="${en() ? 'Previous slide' : 'Slide précédente'}">‹</button><button type="button" class="c3d-nav c3d-nav--d" data-d="1" aria-label="${en() ? 'Next slide' : 'Slide suivante'}">›</button><div class="c3d-points">${it.imgs.map((_, k) => `<i${k ? '' : ' class="on"'}></i>`).join('')}</div>`;
       else if (it.t === 'flip') inner = `<div class="c3d-flip">${it.imgs.map((s, k) => `<img data-src="${s}" alt="${titre}, ${k ? (en() ? 'back' : 'verso') : (en() ? 'front' : 'recto')}" decoding="async" draggable="false">`).join('')}</div>`;
       else inner = `<img data-src="${it.imgs[0]}" alt="${titre}" decoding="async" draggable="false">`;
-      el.innerHTML = `<div class="c3d-cadre"><span class="c3d-badge">${ICO[it.t]}${L(NOM[it.t])}</span>${inner}</div><div class="c3d-legende"><b>${titre}</b><span>${MARQUES[it.m]} · ${L(it.ty)}</span></div>`;
+      el.innerHTML = `<div class="c3d-cadre"><span class="c3d-badge" title="${L(NOM[it.t])}" aria-label="${L(NOM[it.t])}">${ICO[it.t]}</span>${inner}</div><div class="c3d-legende"><b>${titre}</b><span>${MARQUES[it.m]} · ${L(it.ty)}</span></div>`;
       el._i = i; el._slide = 0; el._n = it.imgs ? it.imgs.length : 1;
       anneau.appendChild(el); cartes.push(el); angles.push(a);
     });
