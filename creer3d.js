@@ -51,7 +51,7 @@
   const L = (a) => a[en() ? 1 : 0];
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  let sens = 0.0034, tactile = matchMedia('(hover: none)').matches, charge = -1, RAYON = 430, cartes = [], angles = [], rot = 0, cible = 0, vit = 0, actif = -1, cur = 0, filtre = 'tout';
+  let depart = 0, sens = 0.0034, tactile = matchMedia('(hover: none)').matches, charge = -1, RAYON = 430, cartes = [], angles = [], rot = 0, cible = 0, vit = 0, actif = -1, cur = 0, filtre = 'tout';
   const norm = a => { a %= 2 * Math.PI; return a > Math.PI ? a - 2 * Math.PI : a < -Math.PI ? a + 2 * Math.PI : a; };
   const compteur = document.getElementById('c3d-compteur');
 
@@ -105,7 +105,7 @@
   let drag = false, x0 = 0, r0 = 0, dernX = 0, dernT = 0, bouge = 0, repos = performance.now(), survol = false, visible = false;
   scene.addEventListener('pointerdown', e => {
     if (e.target.closest('.c3d-nav')) return;
-    const pas = 2 * Math.PI / Math.max(cartes.length, 1); sens = pas / (e.pointerType === 'touch' ? 170 : 220); tactile = e.pointerType === 'touch';
+    const pas = 2 * Math.PI / Math.max(cartes.length, 1); sens = pas / (e.pointerType === 'touch' ? 240 : 220); depart = devant(); tactile = e.pointerType === 'touch';
     drag = true; bouge = 0; x0 = dernX = e.clientX; r0 = rot; dernT = performance.now(); vit = 0;
     scene.classList.add('is-drag');
   });
@@ -131,7 +131,10 @@
     // au lâcher : la création la plus proche, et au plus une de plus si on a lancé d'un coup sec
     let best = devant();
     if (Math.abs(vit) > 0.025) { const sens2 = vit < 0 ? 1 : -1; const d0 = norm(angles[best] + rot); if (Math.sign(d0) === Math.sign(-sens2) || Math.abs(d0) < 0.05) best += sens2; }
-    aller(best);
+    // jamais plus de 2 créations par geste
+    const n = cartes.length; let delta = ((best - depart) % n + n) % n; if (delta > n / 2) delta -= n;
+    delta = Math.max(-2, Math.min(2, delta));
+    aller(depart + delta);
   };
   scene.addEventListener('pointerup', fin);
   scene.addEventListener('pointercancel', () => { drag = false; scene.classList.remove('is-drag'); });
