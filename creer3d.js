@@ -130,6 +130,7 @@
     }
     // au lâcher : la création la plus proche, plus l'élan du geste (lent = 0, rapide = jusqu'à 6 créations)
     const pas = 2 * Math.PI / Math.max(cartes.length, 1);
+    if (performance.now() - dernT > 90) vit = 0; // le doigt s'est arrêté avant de lâcher : pas d'élan
     const elan = Math.abs(vit) < 0.01 ? 0 : Math.max(-6, Math.min(6, Math.round(-vit * 18 / pas)));
     aller(devant() + elan);
   };
