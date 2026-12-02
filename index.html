@@ -33,8 +33,8 @@
 <link rel="preconnect" href="https://eu.i.posthog.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,600;1,9..144,900&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@600&display=swap" onload="this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,600;1,9..144,900&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@600&display=swap"></noscript>
-<link rel="preload" as="image" href="assets/realisations/enderjeta-portrait-v2.jpg">
-<link rel="stylesheet" href="style.css?v=114">
+<link rel="preload" as="image" href="assets/realisations/enderjeta-portrait-v3.jpg">
+<link rel="stylesheet" href="style.css?v=115">
 
 <!-- Mesure d'audience : PostHog sans cookie (persistance en mémoire), chargé après idle, avec enregistrement anonyme des visites (tout ce qui est tapé dans les champs est masqué). Pas de bandeau nécessaire. -->
 <script>
@@ -2526,7 +2526,7 @@
   const caption = box.querySelector('.pause__caption');
   const note = document.querySelector('.scratch-note');
   const SLIDES = [
-    { src: 'assets/realisations/enderjeta-portrait-v2.jpg', y: 0.22, fr: 'Enderjeta · Strasbourg 2026', en: 'Enderjeta · Strasbourg 2026' },
+    { src: 'assets/realisations/enderjeta-portrait-v3.jpg', y: 0.22, fr: 'Enderjeta · Strasbourg 2026', en: 'Enderjeta · Strasbourg 2026' },
     { src: 'assets/gratter/situation-kit.webp', fr: 'Kit boutique · PC@9', en: 'Shop kit · PC@9' },
     { src: 'assets/gratter/situation-ig.webp', fr: 'Instagram · GreenLeo', en: 'Instagram · GreenLeo' },
     { src: 'assets/gratter/situation-li.webp', fr: 'Carrousel LinkedIn · ITGREEN', en: 'LinkedIn carousel · ITGREEN' },
@@ -2607,9 +2607,7 @@
     const dy = (cv.height - dh) * (focusY == null ? 0.5 : focusY);
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
-    ctx.filter = 'contrast(0.96) saturate(0.94)';
     ctx.drawImage(img, dx, dy, dw, dh);
-    ctx.filter = 'none';
   };
 
   // Le canvas doit faire exactement la taille affichée, au pixel près : sinon le navigateur
