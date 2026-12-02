@@ -51,7 +51,7 @@
   const L = (a) => a[en() ? 1 : 0];
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  let charge = -1, RAYON = 430, cartes = [], angles = [], rot = 0, cible = 0, vit = 0, actif = -1, cur = 0, filtre = 'tout';
+  let sens = 0.0034, tactile = matchMedia('(hover: none)').matches, charge = -1, RAYON = 430, cartes = [], angles = [], rot = 0, cible = 0, vit = 0, actif = -1, cur = 0, filtre = 'tout';
   const norm = a => { a %= 2 * Math.PI; return a > Math.PI ? a - 2 * Math.PI : a < -Math.PI ? a + 2 * Math.PI : a; };
   const compteur = document.getElementById('c3d-compteur');
 
@@ -105,6 +105,7 @@
   let drag = false, x0 = 0, r0 = 0, dernX = 0, dernT = 0, bouge = 0, repos = performance.now(), survol = false, visible = false;
   scene.addEventListener('pointerdown', e => {
     if (e.target.closest('.c3d-nav')) return;
+    sens = e.pointerType === 'touch' ? 0.0022 : 0.0034; tactile = e.pointerType === 'touch';
     drag = true; bouge = 0; x0 = dernX = e.clientX; r0 = rot; dernT = performance.now(); vit = 0;
     scene.classList.add('is-drag');
   });
@@ -112,8 +113,8 @@
     if (!drag) return;
     const dx = e.clientX - x0; bouge = Math.max(bouge, Math.abs(dx));
     if (bouge > 6 && !scene.hasPointerCapture(e.pointerId)) scene.setPointerCapture(e.pointerId);
-    rot = cible = r0 + dx * 0.0042;
-    const t = performance.now(); vit = (e.clientX - dernX) * 0.0042 / Math.max(t - dernT, 1) * 16; dernX = e.clientX; dernT = t;
+    rot = cible = r0 + dx * sens;
+    const t = performance.now(); vit = (e.clientX - dernX) * sens / Math.max(t - dernT, 1) * 16; dernX = e.clientX; dernT = t;
   });
   const fin = e => {
     if (!drag) return;
@@ -127,8 +128,9 @@
       } else aller(c._i);
       return;
     }
-    const p = rot + vit * 12; let best = 0, bd = 9;
-    angles.forEach((a, i) => { const d = Math.abs(norm(a + p)); if (d < bd) { bd = d; best = i; } });
+    // au lâcher : la création la plus proche, et au plus une de plus si on a lancé d'un coup sec
+    let best = devant();
+    if (Math.abs(vit) > 0.025) { const sens2 = vit < 0 ? 1 : -1; const d0 = norm(angles[best] + rot); if (Math.sign(d0) === Math.sign(-sens2) || Math.abs(d0) < 0.05) best += sens2; }
     aller(best);
   };
   scene.addEventListener('pointerup', fin);
@@ -171,8 +173,8 @@
     const dt = Math.min(t - tPrec, 60); tPrec = t;
     if (!visible || document.hidden) return;
     if (!drag) {
-      if (!calme && !survol && t - repos > 6500) { aller(cur + 1); repos = t; }
-      rot += (cible - rot) * (1 - Math.pow(0.88, dt / 16.7));
+      if (!calme && !survol && t - repos > (tactile ? 8000 : 7000)) { aller(cur + 1); repos = t; }
+      rot += (cible - rot) * (1 - Math.pow(0.915, dt / 16.7));
     }
     anneau.style.transform = `translateZ(${-RAYON}px) rotateY(${rot}rad)`;
     cartes.forEach((c, i) => {
