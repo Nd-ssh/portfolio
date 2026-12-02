@@ -128,13 +128,10 @@
       } else aller(c._i);
       return;
     }
-    // au lâcher : la création la plus proche, et au plus une de plus si on a lancé d'un coup sec
-    let best = devant();
-    if (Math.abs(vit) > 0.025) { const sens2 = vit < 0 ? 1 : -1; const d0 = norm(angles[best] + rot); if (Math.sign(d0) === Math.sign(-sens2) || Math.abs(d0) < 0.05) best += sens2; }
-    // jamais plus de 2 créations par geste
-    const n = cartes.length; let delta = ((best - depart) % n + n) % n; if (delta > n / 2) delta -= n;
-    delta = Math.max(-2, Math.min(2, delta));
-    aller(depart + delta);
+    // au lâcher : la création la plus proche, plus l'élan du geste (lent = 0, rapide = jusqu'à 6 créations)
+    const pas = 2 * Math.PI / Math.max(cartes.length, 1);
+    const elan = Math.abs(vit) < 0.01 ? 0 : Math.max(-6, Math.min(6, Math.round(-vit * 18 / pas)));
+    aller(devant() + elan);
   };
   scene.addEventListener('pointerup', fin);
   scene.addEventListener('pointercancel', () => { drag = false; scene.classList.remove('is-drag'); });
