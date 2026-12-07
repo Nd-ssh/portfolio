@@ -1,6 +1,12 @@
 {
   "redirects": [
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "enderjeta-portfolio.vercel.app" }],
+      "destination": "https://portfolio.enderjeta.fr/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "enderjeta-portfolio.vercel.app" }],
       "destination": "https://portfolio.enderjeta.fr/:path*",
