@@ -5276,7 +5276,7 @@ button.video-credits__soon:hover { color: var(--ink); padding-left: 8px; }
    CHARTE UNIVERS ENDER v2 : rouge des gants, Ënder, pictos, grand ES
    Le rouge reste sous 5 % de la surface : note manuscrite, points des pictos, tréma.
    ===================================================== */
-:root { --rouge: #C41A1F; --rouge-clair: #E5483F; }
+:root { --rouge: #C41A1F; --rouge-clair: #C41A1F; }
 
 /* « grattez-moi ! » au stylo rouge, comme les notes manuscrites de la charte */
 .scratch-note__txt, .scratch-note__arrow { color: var(--rouge); }
@@ -5953,7 +5953,7 @@ html.pd-bloque { overflow: hidden; }
 
 /* Curseur : on garde le vrai curseur texte dans les champs du formulaire */
 @media (pointer: fine) { .has-cursor input, .has-cursor textarea, .has-cursor select { cursor: text !important; } .has-cursor select { cursor: pointer !important; } }
-.contact .bejka-peek__note { color: #E5483F; }
+.contact .bejka-peek__note { color: #C41A1F; }
 @media (max-width: 720px) {
   .bejka-peek__note { white-space: normal; width: 140px; text-align: right; font-size: 19px; top: 30%; margin-right: 8px; }
 }
