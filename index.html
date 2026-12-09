@@ -35,7 +35,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,600;1,9..144,900&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@600&display=swap" onload="this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,600;1,9..144,900&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@600&display=swap"></noscript>
 <link rel="preload" as="image" href="assets/realisations/enderjeta-portrait-v3.jpg">
-<link rel="stylesheet" href="style.css?v=117">
+<link rel="stylesheet" href="style.css?v=118">
 
 <!-- Mesure d'audience : PostHog sans cookie (persistance en mémoire), chargé après idle, avec enregistrement anonyme des visites (tout ce qui est tapé dans les champs est masqué). Pas de bandeau nécessaire. -->
 <script>
@@ -118,9 +118,9 @@
     <a href="cv-enderjeta-fr.pdf" data-href-en="cv-enderjeta-en.pdf" class="nav__cv" download aria-label="Télécharger mon CV en français" data-aria-en="Download my CV in English">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg><span>CV</span>
     </a>
-    <a href="#contact" class="nav__cta" data-magnetic>
-      <span data-en="Get in touch">Me contacter</span>
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+    <a href="#contact" class="nav__cta">
+      <span class="roll"><span data-en="Get in touch">Me contacter</span><span aria-hidden="true" data-en="Get in touch">Me contacter</span></span>
+      <span class="roll-fl" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span>
     </a>
     <button type="button" class="burger" aria-label="Ouvrir le menu" data-aria-en="Open menu" aria-expanded="false" aria-controls="nav-links">
       <span></span>
@@ -147,9 +147,9 @@
       <blockquote class="hero__quote" data-en="I can go from a print brief to an SEO audit in the same day. What interests me is the link between the two: why we make a piece, and what we expect from it.">Je peux passer d'un brief print à un audit SEO dans la même journée. Ce qui m'intéresse, c'est le lien entre les deux : pourquoi on fait un support, et ce qu'on en attend.</blockquote>
 
       <div class="hero__actions">
-        <a href="#creer" class="btn btn--primary" data-magnetic>
-          <span data-en="See my work">Voir mes réalisations</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        <a href="#creer" class="btn btn--primary">
+          <span class="roll"><span data-en="See my work">Voir mes réalisations</span><span aria-hidden="true" data-en="See my work">Voir mes réalisations</span></span>
+          <span class="roll-fl" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span>
         </a>
       </div>
     </div>
@@ -2163,17 +2163,6 @@
     });
   }
 
-  if (hasFinePointer) {
-    document.querySelectorAll('[data-magnetic]').forEach(btn => {
-      btn.addEventListener('mousemove', (e) => {
-        const r = btn.getBoundingClientRect();
-        const x = e.clientX - r.left - r.width/2;
-        const y = e.clientY - r.top - r.height/2;
-        btn.style.transform = 'translate(' + (x*0.18) + 'px, ' + (y*0.28) + 'px)';
-      });
-      btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
-    });
-  }
 
   const io = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
