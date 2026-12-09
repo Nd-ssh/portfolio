@@ -40,23 +40,3 @@
   }));
 })();
 
-/* Piloter : une étude de cas ouverte à la fois */
-(function(){
-  document.querySelectorAll('.pl-case__row').forEach(b => b.addEventListener('click', () => {
-    const c = b.parentElement, ouvrir = !c.classList.contains('is-open');
-    document.querySelectorAll('.pl-case.is-open').forEach(x => { x.classList.remove('is-open'); x.querySelector('.pl-case__row').setAttribute('aria-expanded', 'false'); });
-    if (ouvrir) { c.classList.add('is-open'); b.setAttribute('aria-expanded', 'true'); }
-  }));
-  /* Écrire : la photo suit l'article survolé */
-  const cadre = document.querySelector('.som__cadre');
-  if (!cadre) return;
-  const imgs = [...cadre.children];
-  document.querySelectorAll('.som-art').forEach(li => {
-    const montrer = () => {
-      document.querySelectorAll('.som-art').forEach(x => x.classList.toggle('is-on', x === li));
-      imgs.forEach((im, j) => im.classList.toggle('is-on', j === +li.dataset.i));
-    };
-    li.addEventListener('mouseenter', montrer);
-    li.addEventListener('focusin', montrer);
-  });
-})();
