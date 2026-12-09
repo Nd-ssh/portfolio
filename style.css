@@ -5662,8 +5662,7 @@ html.pd-bloque { overflow: hidden; }
 .chapter--ecrire { background: #F4F1EA; --ink-line: rgba(31,47,43,.14); }
 .ec { display: flex; flex-direction: column; gap: 72px; }
 .ec-bloc { padding-top: 0; }
-.ec-kicker { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); display: flex; align-items: center; gap: 6px; }
-.ec-kicker::before { content: ""; width: 9px; height: 9px; background: #C41A1F; }
+.ec-kicker { margin: 0; font-family: var(--font-display); font-size: clamp(24px, 2.2vw, 30px); font-weight: 600; line-height: 1.15; letter-spacing: -.015em; color: var(--ink); }
 .ec-chapo { margin: 8px 0 24px; max-width: 640px; font-family: var(--font-display); font-style: italic; font-size: 19px; line-height: 1.45; color: var(--ink-soft); }
 .ec-kw { font-size: 12px; color: var(--ink-mute); }
 .ec-kw b { font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-color: #C41A1F; text-decoration-thickness: 2px; text-underline-offset: 3px; }
