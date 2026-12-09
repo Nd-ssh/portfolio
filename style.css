@@ -5907,7 +5907,12 @@ a:hover > .roll > span, a:focus-visible > .roll > span { transform: translateY(-
 @media (prefers-reduced-motion: reduce) { .roll > span, .roll-fl svg { transition: none; } }
 
 /* ============ ÉCRIRE : liste courte des articles ============ */
-.som { margin-top: 4px; }
+.som { margin-top: 4px; display: grid; grid-template-columns: minmax(0,4fr) minmax(0,8fr); gap: 40px; align-items: start; }
+.som__photo { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 4px; background: var(--paper-2); }
+.som__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .45s ease; }
+.som__photo img.is-on { opacity: 1; }
+.som-art.is-on .som-art__t { color: var(--accent); }
+.som-art.is-on .som-art__fl { opacity: 1; }
 .som__liste { list-style: none; margin: 0; padding: 0; }
 .som-art a { display: grid; grid-template-columns: minmax(0,1fr) 92px 18px; gap: 0 20px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--ink-line); text-decoration: none; color: inherit; }
 .som-art:first-child a { border-top: 1px solid var(--ink-line); }
@@ -5918,6 +5923,7 @@ a:hover > .roll > span, a:focus-visible > .roll > span { transform: translateY(-
 .som-art a:hover .som-art__fl, .som-art a:focus-visible .som-art__fl { opacity: 1; }
 .som__plus { margin-top: 14px; padding: 0; border: 0; background: none; font: 500 14px var(--font-body); color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
 .som__plus:hover { color: var(--ink); }
+@media (max-width: 900px) { .som { grid-template-columns: 1fr; gap: 16px; } .som__photo { display: none; } }
 @media (max-width: 700px) {
   .som-art a { grid-template-columns: minmax(0,1fr); gap: 2px; }
   .som-art__d { text-align: left; }

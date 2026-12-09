@@ -50,3 +50,17 @@
     b.remove();
   });
 })();
+
+/* Écrire : la photo suit l'article survolé */
+(function(){
+  const imgs = [...document.querySelectorAll('.som__photo img')];
+  if (!imgs.length) return;
+  document.querySelectorAll('.som-art').forEach(li => {
+    const montrer = () => {
+      document.querySelectorAll('.som-art').forEach(x => x.classList.toggle('is-on', x === li));
+      imgs.forEach((im, j) => im.classList.toggle('is-on', j === +li.dataset.i));
+    };
+    li.addEventListener('mouseenter', montrer);
+    li.addEventListener('focusin', montrer);
+  });
+})();
