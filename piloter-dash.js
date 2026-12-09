@@ -7,9 +7,9 @@
   if (!arts.length) return;
   const en = () => document.body.dataset.lang === 'en';
 
-  const MARQUE = ['ITGREEN','ITGREEN','ITGREEN','ITGREEN','ITGREEN','PC@9','PC@9','PC@9'];
+  const MARQUE = ['ITGREEN','ITGREEN','ITGREEN','ITGREEN · PC@9','ITGREEN','ITGREEN','ITGREEN','PC@9','PC@9','PC@9','PC@9'];
   const LARGE = [0];
-  const THEME = ['itg-sombre','itg-clair','itg-vert','itg-clair','itg-sombre','pca-marine','pca-clair','pca-lime'];
+  const THEME = ['itg-sombre','itg-clair','itg-vert','itg-clair','itg-sombre','itg-vert','itg-clair','pca-marine','pca-lime','pca-clair','pca-marine'];
   const S = (c) => `<svg viewBox="0 0 120 60" aria-hidden="true">${c}</svg>`;
   const VIS = [
     // 01 : barres qui montent
@@ -22,12 +22,18 @@
     S(['L','M','M','J','V'].map((j, i) => `<rect class="pd-jour${i ? '' : ' on'}" x="${6 + i * 22}" y="12" width="18" height="36" rx="4"/><text x="${15 + i * 22}" y="35" text-anchor="middle">${j}</text>`).join('')),
     // 05 : tablette de pointage
     S('<rect class="pd-trait" x="38" y="6" width="44" height="50" rx="6"/><circle class="pd-pouls" cx="60" cy="26" r="9"/><path class="pd-trait" d="M50 44h20"/>'),
-    // 06 : une page de rapport
-    S('<rect class="pd-trait" x="36" y="4" width="48" height="54" rx="4"/>' + [14, 22, 30, 38, 46].map((y, i) => `<path class="pd-ligne" style="--d:${i * 80}ms" d="M44 ${y}h${[32, 24, 30, 18, 26][i]}"/>`).join('')),
-    // 07 : 217 fiches, 208 remplies
+    // 06 : visite, 3 ateliers en rotation
+    S([30, 60, 90].map((x, i) => `<circle class="pd-page" style="--d:${i * 120}ms" cx="${x}" cy="30" r="13"/>`).join('') + '<path class="pd-trait" d="M45 30h0M75 30h0" style="opacity:.5"/><path class="pd-trait" d="M30 50c10 8 50 8 60 0" style="opacity:.5"/>'),
+    // 07 : carton d'expédition validé
+    S('<path class="pd-trait" d="M42 20l18-9 18 9v24l-18 9-18-9z M42 20l18 9 18-9 M60 29v24"/><circle class="pd-page" cx="86" cy="44" r="9"/><path class="pd-trait" d="M82 44l3 3 5-6"/>'),
+    // 08 : clic
+    S([10, 16, 13, 22, 19, 28].map((h, i) => `<rect class="pd-bar" style="--d:${i * 70}ms" x="${8 + i * 12}" y="${56 - h}" width="8" height="${h}" rx="2"/>`).join('') + '<path class="pd-trait" d="M88 14v30l8-7 6 12 5-2-6-12h11z"/>'),
+    // 09 : 40 créations (16 vidéos, 10 carrousels, 8 posts, 6 stories)
+    S(Array.from({length: 40}, (_, i) => `<rect class="pd-page" style="--d:${Math.floor(i / 10) * 90}ms;fill-opacity:0.3" x="${6 + (i % 10) * 11}" y="${6 + Math.floor(i / 10) * 13}" width="8" height="10" rx="1.5"/>`).join('')),
+    // 10 : 217 fiches, 208 remplies
     S(Array.from({length: 217}, (_, i) => `<circle class="pd-pt${i < 208 ? ' on' : ''}" style="--d:${Math.floor(i / 31) * 60}ms" cx="${5 + (i % 31) * 3.6}" cy="${6 + Math.floor(i / 31) * 7.6}" r="1.3"/>`).join('')),
-    // 08 : horloge 7 h
-    S('<circle class="pd-trait" cx="60" cy="30" r="24"/><line class="pd-aiguille-h" x1="60" y1="30" x2="60" y2="16"/><line class="pd-trait" x1="60" y1="30" x2="60" y2="12" style="opacity:.35"/>'),
+    // 11 : une preuve par exigence
+    S([12, 26, 40].map((y, i) => `<rect class="pd-page" style="--d:${i * 100}ms" x="28" y="${y - 5}" width="10" height="10" rx="2"/><path class="pd-trait" d="M30 ${y}l2.5 2.5 4-4.5"/><path class="pd-ligne" style="--d:${i * 100 + 150}ms" d="M46 ${y}h${[44, 36, 40][i]}"/>`).join('')),
   ];
 
   const grille = document.createElement('div');

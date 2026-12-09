@@ -40,3 +40,13 @@
   }));
 })();
 
+
+/* Écrire : afficher les autres articles */
+(function(){
+  const b = document.querySelector('.som__plus');
+  if (!b) return;
+  b.addEventListener('click', () => {
+    document.querySelectorAll('.som-art[hidden]').forEach(li => li.hidden = false);
+    b.remove();
+  });
+})();

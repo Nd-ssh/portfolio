@@ -35,7 +35,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,600;1,9..144,900&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@600&display=swap" onload="this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,600;1,9..144,900&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@600&display=swap"></noscript>
 <link rel="preload" as="image" href="assets/realisations/enderjeta-portrait-v3.jpg">
-<link rel="stylesheet" href="style.css?v=121">
+<link rel="stylesheet" href="style.css?v=122">
 
 <!-- Mesure d'audience : PostHog sans cookie (persistance en mémoire), chargé après idle, avec enregistrement anonyme des visites (tout ce qui est tapé dans les champs est masqué). Pas de bandeau nécessaire. -->
 <script>
@@ -348,19 +348,19 @@
     <article class="result result--case">
       <div class="result__num">04</div>
       <div class="result__body">
-        <h3 data-en="Automated weekly data report">Rapport hebdo data automatisé</h3>
+        <h3 data-en="Automated reports and alerts">Rapports et alertes automatiques</h3>
         <dl class="case">
           <dt data-en="The context">Le contexte</dt>
-          <dd data-en="The site&#39;s numbers were scattered across Search Console, GA4 and PostHog. Pulling them together took time every week.">Les chiffres du site étaient éparpillés entre Search Console, GA4 et PostHog. Les rassembler prenait du temps chaque semaine.</dd>
+          <dd data-en="At ITGREEN and at PC@9 alike, the numbers were scattered: Search Console, GA4 and PostHog on one side, Odoo and Plausible on the other. Pulling them together took time every week, and a product could drop below its purchase price without anyone noticing.">Chez ITGREEN comme chez PC@9, les chiffres étaient éparpillés : Search Console, GA4 et PostHog d'un côté, Odoo et Plausible de l'autre. Les rassembler prenait du temps chaque semaine, et un produit pouvait passer sous son prix d'achat sans que personne ne le voie.</dd>
           <dt data-en="What I did">Ce que j'ai fait</dt>
-          <dd data-en="I built a report that cross-references the three sources: traffic, SEO queries, behaviour, mobile or desktop. Then I automated it.">J'ai construit un rapport qui croise les trois sources : trafic, requêtes SEO, comportements, mobile ou ordinateur. Puis je l'ai automatisé.</dd>
+          <dd data-en="I designed a one-page report for each company and refined it with the managers until it could be read at a glance, then automated it. I also set up a task in Odoo that compares, every morning, the selling price of each product, grade by grade, with its purchase price.">J'ai conçu un rapport d'une page pour chaque entreprise et je l'ai ajusté avec les responsables jusqu'à ce qu'il se lise d'un coup d'œil, puis je l'ai automatisé. J'ai aussi mis en place une tâche dans Odoo qui compare chaque matin le prix de vente de chaque produit, grade par grade, à son prix d'achat.</dd>
           <dt data-en="The result">Le résultat</dt>
-          <dd data-en="Every Monday at 8am, the report goes out by email and lands in the team&#39;s OneDrive, with nobody assembling the data by hand.">Chaque lundi à 8 h, le rapport part par e-mail et se range sur le OneDrive de l'équipe, sans que personne n'assemble les données à la main.</dd>
+          <dd data-en="Every Monday at 8am, the reports go out by email on their own. If a source does not respond, nothing is sent: nobody receives wrong numbers. Every morning at 7am, an email goes out only if a product is sold at a loss.">Chaque lundi à 8 h, les rapports partent tout seuls par e-mail. Si une source ne répond pas, rien n'est envoyé : personne ne reçoit de chiffres faux. Chaque matin à 7 h, un e-mail part seulement si un produit est vendu à perte.</dd>
         </dl>
-        <p class="result__tools" data-en="Tools: Search Console, GA4, PostHog, OneDrive.">Outils : Search Console, GA4, PostHog, OneDrive.</p>
-        <p class="result__learn" data-en="What I learned: once the report was automated, Monday morning became time to read the numbers instead of assembling them.">Ce que j'en ai retenu : une fois le rapport automatisé, le lundi matin est passé à lire les chiffres au lieu de les assembler.</p>
+        <p class="result__tools" data-en="Tools: Search Console, GA4, PostHog, Plausible, Odoo.">Outils : Search Console, GA4, PostHog, Plausible, Odoo.</p>
+        <p class="result__learn" data-en="What I learned: a report is built with the people who read it, and a useful alert only shows up when there is something to do.">Ce que j'en ai retenu : un rapport se construit avec ceux qui le lisent, et une alerte utile ne se manifeste que lorsqu'il y a quelque chose à faire.</p>
       </div>
-        <p class="keyfig"><b data-en="Monday 8 am">Lundi 8 h</b><span data-en="the report goes out on its own, by email and to OneDrive">le rapport part tout seul, par e-mail et sur le OneDrive</span></p>
+        <p class="keyfig"><b data-en="Monday 8 am">Lundi 8 h</b><span data-en="the reports go out on their own, with no wrong numbers">les rapports partent tout seuls, sans chiffres faux</span></p>
     </article>
 
     <article class="result result--case">
@@ -381,26 +381,81 @@
       </div>
         <p class="keyfig"><b data-en="Every day">Chaque jour</b><span data-en="the team checks in on the entrance tablet">l'équipe pointe sur la tablette de l'entrée</span></p>
     </article>
+
     <article class="result result--case">
       <div class="result__num">06</div>
       <div class="result__body">
-        <h3 data-en="pcaneuf.fr weekly report">Rapport hebdo de pcaneuf.fr</h3>
+        <h3 data-en="Client visit to the ITGREEN workshop">Visite d'un client à l'atelier ITGREEN</h3>
         <dl class="case">
           <dt data-en="The context">Le contexte</dt>
-          <dd data-en="After the website redesign, audience, Google search and sales had to be followed every week. Those numbers were spread across Odoo, Plausible and Search Console.">Après la refonte du site, il fallait suivre chaque semaine l'audience, la recherche Google et les ventes. Ces chiffres étaient répartis entre Odoo, Plausible et la Search Console.</dd>
+          <dd data-en="17 people from a client were coming to discover the ITGREEN workshop for a morning. They had to see the work for real, without anyone getting lost.">17 personnes d'un client venaient découvrir l'atelier ITGREEN le temps d'une matinée. Il fallait leur montrer le métier en vrai, sans perdre personne.</dd>
           <dt data-en="What I did">Ce que j'ai fait</dt>
-          <dd data-en="I designed a one-page report in the PC@9 colours: visitors, Google searches, carts and orders, purchase rate, most viewed products and month-to-date totals. I refined it with the managers until it could be read at a glance, then automated it.">J'ai conçu un rapport d'une page aux couleurs de PC@9 : visiteurs, recherches Google, paniers et commandes, taux d'achat, produits les plus regardés et cumul du mois. Je l'ai ajusté avec les responsables jusqu'à ce qu'il se lise d'un coup d'œil, puis je l'ai automatisé.</dd>
+          <dd data-en="I designed the schedule: welcome, company presentation, then 3 rotating 20-minute workshops for 3 groups (data erasure, dismantling, refurbishment). I prepared a printed kit: badges, workshop schedule, sheets for the hosts and labels. After the visit, I wrote the LinkedIn post.">J'ai conçu le déroulé : accueil, présentation de l'entreprise, puis 3 ateliers de 20 minutes en rotation pour 3 groupes (effacement des données, démontage, reconditionnement). J'ai préparé un kit imprimé : badges, planning des ateliers, fiches pour les animateurs et étiquettes. Après la visite, j'ai rédigé le post LinkedIn.</dd>
           <dt data-en="The result">Le résultat</dt>
-          <dd data-en="Every Monday at 8am, the report goes out by email to the shop and the sales team. If a source does not respond, nothing is sent and I am alerted: the team never receives wrong numbers.">Chaque lundi à 8 h, le rapport part par e-mail à la boutique et au service commercial. Si une source ne répond pas, rien n'est envoyé et je suis prévenue : l'équipe ne reçoit jamais de chiffres faux.</dd>
+          <dd data-en="Every visitor saw the three stages of the work, on schedule. The client agreed to be named in the LinkedIn post.">Chaque visiteur a vu les trois étapes du métier, dans les temps. Le client a donné son accord pour être cité dans le post LinkedIn.</dd>
         </dl>
-        <p class="result__tools" data-en="Tools: Odoo, Plausible, Search Console.">Outils : Odoo, Plausible, Search Console.</p>
-        <p class="result__learn" data-en="What I learned: a report is built with the people who read it. Going through it with them is what made it clear.">Ce que j'en ai retenu : un rapport se construit avec ceux qui le lisent. C'est en le relisant avec eux qu'il est devenu clair.</p>
+        <p class="result__tools" data-en="Method: timed schedule, printed kit, LinkedIn post.">Méthode : déroulé minuté, kit imprimé, post LinkedIn.</p>
+        <p class="result__learn" data-en="What I learned: I first imagined a route with a passport and a final game. The simple version was the right one: visitors came to see the workshop, not to play.">Ce que j'en ai retenu : j'avais d'abord imaginé un parcours avec passeport et jeu final. La version simple était la bonne : les visiteurs venaient voir l'atelier, pas jouer.</p>
       </div>
-        <p class="keyfig"><b data-en="1 page">1 page</b><span data-en="for the whole week: audience, Google, carts and sales">pour toute la semaine : audience, Google, paniers et ventes</span></p>
+        <p class="keyfig"><b data-en="3 workshops">3 ateliers</b><span data-en="in rotation for 17 visitors">en rotation pour 17 visiteurs</span></p>
     </article>
 
     <article class="result result--case">
       <div class="result__num">07</div>
+      <div class="result__body">
+        <h3 data-en="ITGREEN's application to Amazon Renewed">Candidature d'ITGREEN à Amazon Renewed</h3>
+        <dl class="case">
+          <dt data-en="The context">Le contexte</dt>
+          <dd data-en="To sell refurbished products on Amazon Renewed, ITGREEN had to prove its purchases of eligible equipment, the condition of its products and the quality of its packaging. A first application had been rejected because of the condition of a photographed computer.">Pour vendre du reconditionné sur Amazon Renewed, ITGREEN devait prouver ses achats de matériel éligible, l'état des produits et la qualité de l'emballage. Un premier dossier avait été refusé à cause de l'état d'un ordinateur photographié.</dd>
+          <dt data-en="What I did">Ce que j'ai fait</dt>
+          <dd data-en="I took the application back in hand: choosing the supplier invoices that exceeded the required purchase threshold, photos redone to Amazon's rules (flawless device, product box inside the shipping box, visible padding), exchanges with support until nothing was missing.">J'ai repris le dossier : choix des factures fournisseurs qui dépassaient le seuil d'achats demandé, photos refaites selon les règles d'Amazon (machine sans défaut, carton produit dans le carton d'expédition, calage visible), échanges avec le support jusqu'à ce qu'il ne manque plus rien.</dd>
+          <dt data-en="The result">Le résultat</dt>
+          <dd data-en="The invoices were approved by Amazon on every criterion and the application is complete.">Les factures ont été validées par Amazon sur tous les critères et le dossier est complet.</dd>
+        </dl>
+        <p class="result__tools" data-en="Tool: Amazon Seller Central.">Outil : Amazon Seller Central.</p>
+        <p class="result__learn" data-en="What I learned: with this kind of application, every rejection comes from a detail of form. You have to read the rules to the letter before sending anything.">Ce que j'en ai retenu : sur ce type de candidature, chaque refus vient d'un détail de forme. Il faut lire les règles à la lettre avant d'envoyer quoi que ce soit.</p>
+      </div>
+        <p class="keyfig"><b data-en="Complete">Complet</b><span data-en="the application, with invoices approved by Amazon on every criterion">le dossier, factures validées par Amazon sur tous les critères</span></p>
+    </article>
+
+    <article class="result result--case">
+      <div class="result__num">08</div>
+      <div class="result__body">
+        <h3 data-en="Google Shopping campaign for pcaneuf.fr">Campagne Google Shopping de pcaneuf.fr</h3>
+        <dl class="case">
+          <dt data-en="The context">Le contexte</dt>
+          <dd data-en="The pcaneuf.fr website sold little online. Before investing, we needed to know whether Google advertising could pay off, and on which products.">Le site pcaneuf.fr vendait peu en ligne. Avant d'investir, il fallait savoir si la publicité Google pouvait être rentable, et sur quels produits.</dd>
+          <dt data-en="What I did">Ce que j'ai fait</dt>
+          <dd data-en="I studied the margins in Odoo to choose which products to push. Then I set everything up: the Google Ads account, the product feed in Merchant Center, purchase tracking on the site and a test campaign at €10 a day. After the first days, I excluded searches mentioning competitors and adjusted bids product by product.">J'ai étudié les marges dans Odoo pour choisir les produits à mettre en avant. Puis j'ai tout mis en place : le compte Google Ads, le flux produits dans Merchant Center, le suivi des achats sur le site et une campagne test à 10 € par jour. Après les premiers jours, j'ai exclu les recherches qui citaient des concurrents et ajusté les enchères produit par produit.</dd>
+          <dt data-en="The result">Le résultat</dt>
+          <dd data-en="Over the first five days, for less than €40: 12,480 impressions, 165 clicks and 2 sales.">Sur les cinq premiers jours, pour moins de 40 € : 12 480 affichages, 165 clics et 2 ventes.</dd>
+        </dl>
+        <p class="result__tools" data-en="Tools: Google Ads, Merchant Center, Google Tag Manager, Odoo.">Outils : Google Ads, Merchant Center, Google Tag Manager, Odoo.</p>
+        <p class="result__learn" data-en="What I learned: a small measured test beats a big budget spent blindly. The first days immediately showed which searches were useless.">Ce que j'en ai retenu : un petit test chiffré vaut mieux qu'un gros budget lancé à l'aveugle. Les premiers jours ont tout de suite montré quelles recherches ne servaient à rien.</p>
+      </div>
+        <p class="keyfig"><b data-en="€0.24">0,24 €</b><span data-en="per click on average, 165 clicks and 2 sales in five days">par clic en moyenne, 165 clics et 2 ventes en cinq jours</span></p>
+    </article>
+
+    <article class="result result--case">
+      <div class="result__num">09</div>
+      <div class="result__body">
+        <h3 data-en="PC@9's Black Friday and Christmas">Black Friday et Noël de PC@9</h3>
+        <dl class="case">
+          <dt data-en="The context">Le contexte</dt>
+          <dd data-en="PC@9 wanted a real campaign for Black Friday and Christmas 2026, on the website, in store and on social media, with a small team.">PC@9 voulait une vraie campagne pour le Black Friday et Noël 2026, sur le site, en magasin et sur les réseaux, avec une petite équipe.</dd>
+          <dt data-en="What I did">Ce que j'ai fait</dt>
+          <dd data-en="I prepared the plan: backward schedule, product selection, discount simulation and the rules to follow, such as a crossed-out price equal to the lowest price of the last 30 days. I presented it to the managers, who decided in a meeting. Then I produced the campaign content, with captions and a publishing schedule.">J'ai préparé le plan : rétroplanning, sélection des produits, simulation des remises et règles à respecter, comme le prix barré égal au plus bas prix des 30 derniers jours. Je l'ai présenté aux responsables, qui ont tranché en réunion. Puis j'ai produit les contenus de la campagne, avec les légendes et le planning de publication.</dd>
+          <dt data-en="The result">Le résultat</dt>
+          <dd data-en="40 pieces delivered for Black Friday: 16 videos, 10 carousels, 8 posts and 6 stories. The same kit was then adapted for the December Christmas Deal.">40 créations livrées pour le Black Friday : 16 vidéos, 10 carrousels, 8 posts et 6 stories. Le même kit a ensuite été décliné pour le Christmas Deal de décembre.</dd>
+        </dl>
+        <p class="result__tools" data-en="Method: backward schedule, discount simulation, decision meeting, publishing schedule.">Méthode : rétroplanning, simulation des remises, réunion de décision, planning de publication.</p>
+        <p class="result__learn" data-en="What I learned: getting the managers to decide before producing avoids redoing the visuals. The meeting decisions became the brief.">Ce que j'en ai retenu : faire trancher les responsables avant de produire évite de refaire les visuels. Les décisions de la réunion ont servi de cahier des charges.</p>
+      </div>
+        <p class="keyfig"><b data-en="40">40</b><span data-en="pieces delivered for Black Friday">créations livrées pour le Black Friday</span></p>
+    </article>
+
+    <article class="result result--case">
+      <div class="result__num">10</div>
       <div class="result__body">
         <h3 data-en="SEO and AI visibility for pcaneuf.fr">SEO et visibilité IA de pcaneuf.fr</h3>
         <dl class="case">
@@ -418,21 +473,21 @@
     </article>
 
     <article class="result result--case">
-      <div class="result__num">08</div>
+      <div class="result__num">11</div>
       <div class="result__body">
-        <h3 data-en="pcaneuf.fr below-cost alert">Alerte de vente à perte pcaneuf.fr</h3>
+        <h3 data-en="QualiRépar label for the PC@9 workshop">Label QualiRépar de l'atelier PC@9</h3>
         <dl class="case">
           <dt data-en="The context">Le contexte</dt>
-          <dd data-en="With Good Deal discounts and per-grade prices, a product could drop below its purchase price without anyone noticing.">Avec les remises Good Deal et les prix par grade, un produit pouvait passer sous son prix d'achat sans que personne ne le voie.</dd>
+          <dd data-en="The QualiRépar label lets a repairer pass the government repair bonus on to its customers. To obtain it, the PC@9 workshop had to prove every point of the standard to an audit body.">Le label QualiRépar permet à un réparateur de faire bénéficier ses clients du bonus réparation. Pour l'obtenir, l'atelier de PC@9 devait prouver chaque point du référentiel auprès d'un organisme d'audit.</dd>
           <dt data-en="What I did">Ce que j'ai fait</dt>
-          <dd data-en="I set up an automated task in Odoo that compares, every morning, the selling price of each published product, grade by grade, with its purchase price.">J'ai mis en place une tâche automatique dans Odoo qui compare chaque matin le prix de vente de chaque produit publié, grade par grade, à son prix d'achat.</dd>
+          <dd data-en="I put together the eligibility file, then the documentary audit: photos of the displayed prices and opening hours, signed quotes, spare-parts tracking, supplier invoices. I organised one folder per question and shared out what fell to the technicians.">J'ai monté le dossier de recevabilité puis l'audit documentaire : photos de l'affichage des tarifs et des horaires, devis signés, suivi des pièces détachées, factures fournisseurs. J'ai organisé un dossier par question et réparti ce qui revenait aux techniciens.</dd>
           <dt data-en="The result">Le résultat</dt>
-          <dd data-en="Every day at 7am, if a product is sold at a loss, an email goes to the shop and the sales team. If there is nothing to report, no email is sent.">Chaque jour à 7 h, si un produit est vendu à perte, un e-mail part à la boutique et au service commercial. S'il n'y a rien à signaler, aucun e-mail n'est envoyé.</dd>
+          <dd data-en="Every requirement of the label has its proof, filed question by question, and the team can keep the file up to date.">Chaque exigence du label a sa preuve, rangée question par question, et l'équipe peut tenir le dossier à jour.</dd>
         </dl>
-        <p class="result__tools" data-en="Tools: Odoo (scheduled task).">Outils : Odoo (tâche planifiée).</p>
-        <p class="result__learn" data-en="What I learned: a useful alert only shows up when there is something to do.">Ce que j'en ai retenu : une alerte utile ne se manifeste que lorsqu'il y a quelque chose à faire.</p>
+        <p class="result__tools" data-en="Tools: label portal, OneDrive.">Outils : portail du label, OneDrive.</p>
+        <p class="result__learn" data-en="What I learned: an audit is prepared like a filing system: one question, one folder, one proof.">Ce que j'en ai retenu : un audit se prépare comme un classement : une question, un dossier, une preuve.</p>
       </div>
-        <p class="keyfig"><b data-en="7 am">7 h</b><span data-en="every morning, prices are checked automatically">chaque matin, les prix sont contrôlés automatiquement</span></p>
+        <p class="keyfig"><b data-en="1 proof">1 preuve</b><span data-en="per requirement of the label, filed question by question">par exigence du label, rangée question par question</span></p>
     </article>
   </div>
 </section>
@@ -528,19 +583,21 @@
 
   <div class="ec">
     <div class="ec-bloc">
+      <p class="ec-kicker" data-en="itgreen.eu blog">Blog itgreen.eu</p>
       <p class="ec-chapo" data-en="Nine long-form articles since March 2026, written for Google and for the reader.">Neuf articles longs depuis mars 2026, écrits pour Google et pour le lecteur.</p>
       <div class="som">
         <ol class="som__liste">
-        <li class="som-art som-art--une is-on" data-i="0"><a href="https://itgreen.eu/blog/destruction-materiel-informatique-broyage-ou-effacement" target="_blank" rel="noopener" data-article="destruction-materiel-informatique-broyage-ou-effacement"><span class="som-art__img"><img src="assets/realisations/blog-destruction-materiel-informatique-broyage-ou-effacement.webp" alt="" loading="lazy"></span><span class="som-art__t" data-en="Destroying IT equipment: shredding or erasure, which to choose in 2026?">Destruction de matériel informatique : broyage ou effacement, que choisir en 2026 ?</span><span class="som-art__kw"><span data-en="Keyword">Mot-clé</span> <b data-en="IT equipment destruction">destruction matériel informatique</b></span><span class="som-art__d" data-en="Oct 20, 2026">20 oct. 2026</span><span class="som-art__fl" aria-hidden="true">↗</span></a></li>
-        <li class="som-art" data-i="1"><a href="https://itgreen.eu/blog/rachat-materiel-informatique-entreprise-penurie-memoire" target="_blank" rel="noopener" data-article="rachat-materiel-informatique-entreprise-penurie-memoire"><span class="som-art__img"><img src="assets/realisations/blog-rachat-materiel-informatique-entreprise-penurie-memoire.webp" alt="" loading="lazy"></span><span class="som-art__t" data-en="Memory shortage: why your old IT fleet is worth more in 2026">Pénurie de mémoire : pourquoi votre ancien parc informatique vaut plus cher en 2026</span><span class="som-art__kw"><span data-en="Keyword">Mot-clé</span> <b data-en="IT equipment buyback">rachat matériel informatique</b></span><span class="som-art__d" data-en="Oct 13, 2026">13 oct. 2026</span><span class="som-art__fl" aria-hidden="true">↗</span></a></li>
-        <li class="som-art" data-i="2"><a href="https://itgreen.eu/blog/windows-10-fin-support-2027-que-faire-pc" target="_blank" rel="noopener" data-article="windows-10-fin-support-2027-que-faire-pc"><span class="som-art__img"><img src="assets/realisations/blog-windows-10-fin-support-2027-que-faire-pc.webp" alt="" loading="lazy"></span><span class="som-art__t" data-en="Windows 10: support extended to 2027, what to do with your company PCs?">Windows 10 : support prolongé jusqu'en 2027, que faire de vos PC en entreprise ?</span><span class="som-art__kw"><span data-en="Keyword">Mot-clé</span> <b data-en="Windows 10 end of support">fin de support Windows 10</b></span><span class="som-art__d" data-en="Oct 6, 2026">6 oct. 2026</span><span class="som-art__fl" aria-hidden="true">↗</span></a></li>
-        <li class="som-art" data-i="3"><a href="https://itgreen.eu/blog/cession-biens-informatiques-entreprise" target="_blank" rel="noopener" data-article="cession-biens-informatiques-entreprise"><span class="som-art__img"><img src="assets/realisations/blog-cession-biens-informatiques-entreprise.webp" alt="" loading="lazy"></span><span class="som-art__t" data-en="Selling off company IT assets: accounting, VAT and GDPR">Cession de biens informatiques en entreprise : comptabilité, TVA et RGPD</span><span class="som-art__kw"><span data-en="Keyword">Mot-clé</span> <b data-en="IT asset disposal">cession biens informatiques</b></span><span class="som-art__d" data-en="Jul 20, 2026">20 juil. 2026</span><span class="som-art__fl" aria-hidden="true">↗</span></a></li>
-        <li class="som-art" data-i="4"><a href="https://itgreen.eu/blog/reconditionnement-materiel-informatique-entreprise" target="_blank" rel="noopener" data-article="reconditionnement-materiel-informatique-entreprise"><span class="som-art__img"><img src="assets/realisations/blog-reconditionnement-materiel-informatique-entreprise.webp" alt="" loading="lazy"></span><span class="som-art__t" data-en="IT refurbishment: what really changes for your CSR report">Reconditionnement informatique : ce qui change vraiment pour votre bilan RSE</span><span class="som-art__kw"><span data-en="Keyword">Mot-clé</span> <b data-en="business IT refurbishment">reconditionnement informatique entreprise</b></span><span class="som-art__d" data-en="Jul 13, 2026">13 juil. 2026</span><span class="som-art__fl" aria-hidden="true">↗</span></a></li>
-        <li class="som-art" data-i="5"><a href="https://itgreen.eu/blog/materiel-informatique-reconditionne-2026-hausse-prix" target="_blank" rel="noopener" data-article="materiel-informatique-reconditionne-2026-hausse-prix"><span class="som-art__img"><img src="assets/realisations/blog-materiel-informatique-reconditionne-2026-hausse-prix.webp" alt="" loading="lazy"></span><span class="som-art__t" data-en="Renewing your IT fleet in 2026: certified refurbished vs rising prices">Renouveler son parc informatique en 2026 : reconditionné certifié face à la hausse des prix</span><span class="som-art__kw"><span data-en="Keyword">Mot-clé</span> <b data-en="refurbished equipment 2026">matériel reconditionné 2026</b></span><span class="som-art__d" data-en="Jul 6, 2026">6 juil. 2026</span><span class="som-art__fl" aria-hidden="true">↗</span></a></li>
-        <li class="som-art" data-i="6"><a href="https://itgreen.eu/blog/effacement-donnees-informatiques-rgpd-2026" target="_blank" rel="noopener" data-article="effacement-donnees-informatiques-rgpd-2026"><span class="som-art__img"><img src="assets/realisations/blog-effacement-donnees-informatiques-rgpd-2026.webp" alt="" loading="lazy"></span><span class="som-art__t" data-en="Data erasure: what the GDPR really requires in 2026">Effacement des données informatiques : ce que le RGPD exige vraiment en 2026</span><span class="som-art__kw"><span data-en="Keyword">Mot-clé</span> <b data-en="GDPR data erasure">effacement données RGPD</b></span><span class="som-art__d" data-en="Jun 29, 2026">29 juin 2026</span><span class="som-art__fl" aria-hidden="true">↗</span></a></li>
-        <li class="som-art" data-i="7"><a href="https://itgreen.eu/blog/rgpd-revente-materiel-informatique" target="_blank" rel="noopener" data-article="rgpd-revente-materiel-informatique"><span class="som-art__img"><img src="assets/realisations/blog-rgpd-revente-materiel-informatique.webp" alt="" loading="lazy"></span><span class="som-art__t" data-en="GDPR and IT equipment resale: what your company really risks">RGPD et revente de matériel informatique : ce que votre entreprise risque vraiment</span><span class="som-art__kw"><span data-en="Keyword">Mot-clé</span> <b data-en="GDPR equipment resale">RGPD revente matériel</b></span><span class="som-art__d" data-en="Mar 12, 2026">12 mars 2026</span><span class="som-art__fl" aria-hidden="true">↗</span></a></li>
-        <li class="som-art" data-i="8"><a href="https://itgreen.eu/blog/fin-de-leasing-informatique-que-faire" target="_blank" rel="noopener" data-article="fin-de-leasing-informatique-que-faire"><span class="som-art__img"><img src="assets/realisations/blog-fin-de-leasing-informatique-que-faire.webp" alt="" loading="lazy"></span><span class="som-art__t" data-en="End of IT leasing: buyback, return or resale, what few IT managers actually do">Fin de leasing informatique : rachat, retour ou revente, ce que peu de DSI font vraiment</span><span class="som-art__kw"><span data-en="Keyword">Mot-clé</span> <b data-en="end of IT leasing">fin de leasing informatique</b></span><span class="som-art__d" data-en="Mar 10, 2026">10 mars 2026</span><span class="som-art__fl" aria-hidden="true">↗</span></a></li>
+        <li class="som-art"><a href="https://itgreen.eu/blog/destruction-materiel-informatique-broyage-ou-effacement" target="_blank" rel="noopener" data-article="destruction-materiel-informatique-broyage-ou-effacement"><span class="som-art__t" data-en="Destroying IT equipment: shredding or erasure, which to choose in 2026?">Destruction de matériel informatique : broyage ou effacement, que choisir en 2026 ?</span><span class="som-art__d" data-en="Oct 20, 2026">20 oct. 2026</span><span class="som-art__fl" aria-hidden="true">↗</span></a></li>
+        <li class="som-art"><a href="https://itgreen.eu/blog/rachat-materiel-informatique-entreprise-penurie-memoire" target="_blank" rel="noopener" data-article="rachat-materiel-informatique-entreprise-penurie-memoire"><span class="som-art__t" data-en="Memory shortage: why your old IT fleet is worth more in 2026">Pénurie de mémoire : pourquoi votre ancien parc informatique vaut plus cher en 2026</span><span class="som-art__d" data-en="Oct 13, 2026">13 oct. 2026</span><span class="som-art__fl" aria-hidden="true">↗</span></a></li>
+        <li class="som-art"><a href="https://itgreen.eu/blog/windows-10-fin-support-2027-que-faire-pc" target="_blank" rel="noopener" data-article="windows-10-fin-support-2027-que-faire-pc"><span class="som-art__t" data-en="Windows 10: support extended to 2027, what to do with your company PCs?">Windows 10 : support prolongé jusqu'en 2027, que faire de vos PC en entreprise ?</span><span class="som-art__d" data-en="Oct 6, 2026">6 oct. 2026</span><span class="som-art__fl" aria-hidden="true">↗</span></a></li>
+        <li class="som-art"><a href="https://itgreen.eu/blog/cession-biens-informatiques-entreprise" target="_blank" rel="noopener" data-article="cession-biens-informatiques-entreprise"><span class="som-art__t" data-en="Selling off company IT assets: accounting, VAT and GDPR">Cession de biens informatiques en entreprise : comptabilité, TVA et RGPD</span><span class="som-art__d" data-en="Jul 20, 2026">20 juil. 2026</span><span class="som-art__fl" aria-hidden="true">↗</span></a></li>
+        <li class="som-art"><a href="https://itgreen.eu/blog/reconditionnement-materiel-informatique-entreprise" target="_blank" rel="noopener" data-article="reconditionnement-materiel-informatique-entreprise"><span class="som-art__t" data-en="IT refurbishment: what really changes for your CSR report">Reconditionnement informatique : ce qui change vraiment pour votre bilan RSE</span><span class="som-art__d" data-en="Jul 13, 2026">13 juil. 2026</span><span class="som-art__fl" aria-hidden="true">↗</span></a></li>
+        <li class="som-art" hidden><a href="https://itgreen.eu/blog/materiel-informatique-reconditionne-2026-hausse-prix" target="_blank" rel="noopener" data-article="materiel-informatique-reconditionne-2026-hausse-prix"><span class="som-art__t" data-en="Renewing your IT fleet in 2026: certified refurbished vs rising prices">Renouveler son parc informatique en 2026 : reconditionné certifié face à la hausse des prix</span><span class="som-art__d" data-en="Jul 6, 2026">6 juil. 2026</span><span class="som-art__fl" aria-hidden="true">↗</span></a></li>
+        <li class="som-art" hidden><a href="https://itgreen.eu/blog/effacement-donnees-informatiques-rgpd-2026" target="_blank" rel="noopener" data-article="effacement-donnees-informatiques-rgpd-2026"><span class="som-art__t" data-en="Data erasure: what the GDPR really requires in 2026">Effacement des données informatiques : ce que le RGPD exige vraiment en 2026</span><span class="som-art__d" data-en="Jun 29, 2026">29 juin 2026</span><span class="som-art__fl" aria-hidden="true">↗</span></a></li>
+        <li class="som-art" hidden><a href="https://itgreen.eu/blog/rgpd-revente-materiel-informatique" target="_blank" rel="noopener" data-article="rgpd-revente-materiel-informatique"><span class="som-art__t" data-en="GDPR and IT equipment resale: what your company really risks">RGPD et revente de matériel informatique : ce que votre entreprise risque vraiment</span><span class="som-art__d" data-en="Mar 12, 2026">12 mars 2026</span><span class="som-art__fl" aria-hidden="true">↗</span></a></li>
+        <li class="som-art" hidden><a href="https://itgreen.eu/blog/fin-de-leasing-informatique-que-faire" target="_blank" rel="noopener" data-article="fin-de-leasing-informatique-que-faire"><span class="som-art__t" data-en="End of IT leasing: buyback, return or resale, what few IT managers actually do">Fin de leasing informatique : rachat, retour ou revente, ce que peu de DSI font vraiment</span><span class="som-art__d" data-en="Mar 10, 2026">10 mars 2026</span><span class="som-art__fl" aria-hidden="true">↗</span></a></li>
         </ol>
+        <button type="button" class="som__plus" data-en="See the other 4 articles">Voir les 4 autres articles</button>
       </div>
     </div>
 
@@ -2815,8 +2872,8 @@
 })();
 </script>
 <script src="parcours-metro.js?v=1" defer></script>
-<script src="ecrire.js?v=4" defer></script>
-<script src="piloter-dash.js?v=1" defer></script>
+<script src="ecrire.js?v=5" defer></script>
+<script src="piloter-dash.js?v=2" defer></script>
 <script src="creer3d.js?v=10" defer></script>
 </body>
 </html>
