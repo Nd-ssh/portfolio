@@ -35,7 +35,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,600;1,9..144,900&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@600&display=swap" onload="this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,600;1,9..144,900&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@600&display=swap"></noscript>
 <link rel="preload" as="image" href="assets/realisations/enderjeta-portrait-v3.jpg">
-<link rel="stylesheet" href="style.css?v=124">
+<link rel="stylesheet" href="style.css?v=125">
 
 <!-- Mesure d'audience : PostHog sans cookie (persistance en mémoire), chargé après idle, avec enregistrement anonyme des visites (tout ce qui est tapé dans les champs est masqué). Pas de bandeau nécessaire. -->
 <script>
@@ -639,10 +639,22 @@
     <div class="ec-bloc">
       <p class="ec-kicker">Emailing · Odoo</p>
       <p class="ec-chapo" data-en="One emailing per audience, on a shared base in the ITGREEN brand style.">Un emailing par cible, sur une base commune à la charte ITGREEN.</p>
-      <div class="ec-mail">
-        <div class="ec-mail__barre"><span class="ec-mail__titre" data-en="Inbox">Boîte de réception</span><span class="ec-mail__stats" id="ec-mail-stats"><span data-en="Local authorities campaign, July 2026">Campagne collectivités, juillet 2026</span><b>2 261 <span data-en="sends">envois</span></b><b>100 % <span data-en="delivered">délivrés</span></b><b>12,9 % <span data-en="opened">d'ouverture</span></b><b>8,3 % <span data-en="clicks">de clics</span></b></span></div>
-        <ul class="ec-mail__liste"><li><button type="button" class="ec-mail__item is-on" data-m="collectivites" aria-pressed="true"><span class="ec-mail__exp">ITGREEN</span><span class="ec-mail__objet">J-52 avant le 22 août : votre CCTP IT est-il prêt ?</span><span class="ec-mail__cible"><span data-en="To:">À :</span> <span data-en="Local authorities">Collectivités</span></span></button></li><li><button type="button" class="ec-mail__item" data-m="selection-pro" aria-pressed="false"><span class="ec-mail__exp">ITGREEN</span><span class="ec-mail__objet">Votre sélection pro ITgreen - Avril 2026 | Reconditionné certifié</span><span class="ec-mail__cible"><span data-en="To:">À :</span> <span data-en="Monthly pro selection">Sélection pro du mois</span></span></button></li><li><button type="button" class="ec-mail__item" data-m="lots-semaine" aria-pressed="false"><span class="ec-mail__exp">ITGREEN</span><span class="ec-mail__objet">Lots de la semaine : 407 portables pro en l'état</span><span class="ec-mail__cible"><span data-en="To:">À :</span> <span data-en="Lots of the week">Lots de la semaine</span></span></button></li><li><button type="button" class="ec-mail__item" data-m="prets-a-revendre" aria-pressed="false"><span class="ec-mail__exp">ITGREEN</span><span class="ec-mail__objet">Prêts à revendre : Dell Latitude 7410 ×190 et 9 autres modèles pro</span><span class="ec-mail__cible"><span data-en="To:">À :</span> <span data-en="Ready to resell">Prêts à revendre</span></span></button></li><li><button type="button" class="ec-mail__item" data-m="partenaires" aria-pressed="false"><span class="ec-mail__exp">ITGREEN</span><span class="ec-mail__objet">Programme Partenaire Revendeur - Marges jusqu'à 15% + Stock Exclusif</span><span class="ec-mail__cible"><span data-en="To:">À :</span> <span data-en="Partners">Partenaires</span></span></button></li></ul>
-        <div class="ec-mail__lecture"><span class="ec-mail__astuce" data-en="Hover to scroll the email">Survolez pour faire défiler l'email</span><img id="ec-mail-img" src="assets/realisations/itgreen-mailing-collectivites.webp" alt="Emailing ITGREEN pour les collectivités" data-alt-en="ITGREEN emailing for local authorities" loading="lazy"></div>
+      <div class="mails">
+        <div class="mails__gauche">
+          <div class="mails__vue"><img src="assets/realisations/itgreen-mailing-collectivites.webp" alt="Emailing ITGREEN : Collectivités" data-alt-en="ITGREEN emailing: Local authorities" loading="lazy" class="is-on"><img src="assets/realisations/itgreen-mailing-selection-pro.webp" alt="Emailing ITGREEN : Sélection pro du mois" data-alt-en="ITGREEN emailing: Monthly pro selection" loading="lazy"><img src="assets/realisations/itgreen-mailing-lots-semaine.webp" alt="Emailing ITGREEN : Lots de la semaine" data-alt-en="ITGREEN emailing: Lots of the week" loading="lazy"><img src="assets/realisations/itgreen-mailing-prets-a-revendre.webp" alt="Emailing ITGREEN : Prêts à revendre" data-alt-en="ITGREEN emailing: Ready to resell" loading="lazy"><img src="assets/realisations/itgreen-mailing-partenaires.webp" alt="Emailing ITGREEN : Partenaires" data-alt-en="ITGREEN emailing: Partners" loading="lazy"></div>
+          <p class="mails__astuce" data-en="Hover over the email to scroll it">Survolez l'email pour le faire défiler</p>
+        </div>
+        <div class="mails__droite">
+          <p class="mails__lab" data-en="Local authorities campaign, July 2026">Campagne collectivités, juillet 2026</p>
+          <div class="mails__stats"><p><b>2 261</b><span data-en="sends">envois</span></p><p><b>100 %</b><span data-en="delivered">délivrés</span></p><p><b data-en="12.9%">12,9 %</b><span data-en="opened">d'ouverture</span></p><p><b data-en="8.3%">8,3 %</b><span data-en="clicks">de clics</span></p></div>
+          <ol class="mails__liste">
+            <li class="is-on" data-i="0"><button type="button"><span class="mails__n">01</span><span class="mails__o">J-52 avant le 22 août : votre CCTP IT est-il prêt ?</span><span class="mails__c" data-en="Local authorities">Collectivités</span></button></li>
+            <li data-i="1"><button type="button"><span class="mails__n">02</span><span class="mails__o">Votre sélection pro ITgreen - Avril 2026 | Reconditionné certifié</span><span class="mails__c" data-en="Monthly pro selection">Sélection pro du mois</span></button></li>
+            <li data-i="2"><button type="button"><span class="mails__n">03</span><span class="mails__o">Lots de la semaine : 407 portables pro en l'état</span><span class="mails__c" data-en="Lots of the week">Lots de la semaine</span></button></li>
+            <li data-i="3"><button type="button"><span class="mails__n">04</span><span class="mails__o">Prêts à revendre : Dell Latitude 7410 ×190 et 9 autres modèles pro</span><span class="mails__c" data-en="Ready to resell">Prêts à revendre</span></button></li>
+            <li data-i="4"><button type="button"><span class="mails__n">05</span><span class="mails__o">Programme Partenaire Revendeur - Marges jusqu'à 15% + Stock Exclusif</span><span class="mails__c" data-en="Partners">Partenaires</span></button></li>
+          </ol>
+        </div>
       </div>
     </div>
 
@@ -2875,7 +2887,7 @@
 })();
 </script>
 <script src="parcours-metro.js?v=1" defer></script>
-<script src="ecrire.js?v=6" defer></script>
+<script src="ecrire.js?v=7" defer></script>
 <script src="piloter-dash.js?v=2" defer></script>
 <script src="creer3d.js?v=10" defer></script>
 </body>
