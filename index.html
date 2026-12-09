@@ -35,7 +35,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,600;1,9..144,900&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@600&display=swap" onload="this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,600;1,9..144,900&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@600&display=swap"></noscript>
 <link rel="preload" as="image" href="assets/realisations/enderjeta-portrait-v3.jpg">
-<link rel="stylesheet" href="style.css?v=118">
+<link rel="stylesheet" href="style.css?v=119">
 
 <!-- Mesure d'audience : PostHog sans cookie (persistance en mémoire), chargé après idle, avec enregistrement anonyme des visites (tout ce qui est tapé dans les champs est masqué). Pas de bandeau nécessaire. -->
 <script>
@@ -91,7 +91,6 @@
 </head>
 <body>
 
-<div class="scroll-progress" aria-hidden="true"><i></i></div>
 
 <!-- ============ NAV ============ -->
 <header class="nav">
@@ -2125,7 +2124,6 @@
   const heroEl = document.querySelector('.hero');
   if (heroEl) requestAnimationFrame(() => heroEl.classList.add('animated'));
 
-  const bar = document.querySelector('.scroll-progress > i');
   const monogram = null;
   const watermarks = document.querySelectorAll('.chapter__watermark');
 
@@ -2133,7 +2131,6 @@
   function onScroll(){
     const h = document.documentElement;
     const ratio = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
-    if (bar) bar.style.transform = 'scaleX(' + ratio + ')';
     if (navEl) navEl.classList.toggle('is-scrolled', window.scrollY > 40);
 
     if (monogram) {
