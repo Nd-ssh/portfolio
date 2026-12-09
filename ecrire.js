@@ -1,27 +1,5 @@
 /* Écrire : carrousel du post LinkedIn et boîte mail */
 (function(){
-  document.querySelectorAll('.ec-li__doc').forEach(doc => {
-    const piste = doc.querySelector('.ec-li__slides'), page = doc.querySelector('.ec-li__page');
-    const n = +doc.dataset.n; let i = 0;
-    const aller = d => { i = (i + d + n) % n; piste.style.transform = `translateX(${-i * 100}%)`; page.textContent = `${i + 1} / ${n}`; };
-    doc.querySelector('.ec-li__nav--g').addEventListener('click', () => aller(-1));
-    doc.querySelector('.ec-li__nav--d').addEventListener('click', () => aller(1));
-    let x0 = null;
-    doc.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive: true});
-    doc.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) aller(dx < 0 ? 1 : -1); x0 = null; });
-  });
-
-})();
-
-
-/* Écrire : afficher les autres articles */
-(function(){
-  const b = document.querySelector('.som__plus');
-  if (!b) return;
-  b.addEventListener('click', () => {
-    document.querySelectorAll('.som-art[hidden]').forEach(li => li.hidden = false);
-    b.remove();
-  });
 })();
 
 /* Écrire : la photo suit l'article survolé */
@@ -65,4 +43,28 @@
     li.querySelector('button').addEventListener('click', montrer);
     li.addEventListener('focusin', montrer);
   });
+})();
+
+/* Écrire : onglets */
+(function(){
+  const tabs = [...document.querySelectorAll('.ec-onglet')];
+  if (!tabs.length) return;
+  function choisir(t, focus){
+    tabs.forEach(x => { const on = x === t; x.classList.toggle('is-on', on); x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+    if (focus) t.focus();
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => choisir(t));
+    t.addEventListener('keydown', ev => {
+      if (ev.key === 'ArrowRight') choisir(tabs[(i + 1) % tabs.length], true);
+      if (ev.key === 'ArrowLeft') choisir(tabs[(i - 1 + tabs.length) % tabs.length], true);
+    });
+  });
+})();
+
+/* Écrire · LinkedIn : la lame survolée s'ouvre */
+(function(){
+  const lames = [...document.querySelectorAll('.li-lame')];
+  const ouvrir = l => lames.forEach(x => { x.classList.toggle('is-on', x === l); x.setAttribute('aria-pressed', x === l); });
+  lames.forEach(l => { l.addEventListener('mouseenter', () => ouvrir(l)); l.addEventListener('click', () => ouvrir(l)); l.addEventListener('focus', () => ouvrir(l)); });
 })();

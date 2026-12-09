@@ -5674,8 +5674,6 @@ html.pd-bloque { overflow: hidden; }
 .ec-une:hover .ec-une__img img { transform: scale(1.04); }
 .ec-une__texte { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
 .ec-une__titre { font-family: var(--font-display); font-weight: 900; font-size: clamp(26px, 2.8vw, 40px); line-height: 1.05; letter-spacing: -.02em; }
-.ec-lire { font-size: 14px; font-weight: 600; color: var(--accent); }
-.ec-lire::after { content: " \2197"; }
 .ec-kiosque { list-style: none; margin: 22px 0 0; padding: 0 0 8px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 1fr); gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; }
 .ec-kiosque li { scroll-snap-align: start; }
 .ec-art { display: flex; flex-direction: column; gap: 6px; color: var(--ink); text-decoration: none; }
@@ -5685,25 +5683,6 @@ html.pd-bloque { overflow: hidden; }
 .ec-art__titre { font-family: var(--font-display); font-weight: 600; font-size: 16px; line-height: 1.25; }
 .ec-art:hover .ec-art__titre { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 /* fil LinkedIn */
-.ec-fil { display: grid; align-items: start; grid-auto-flow: column; grid-auto-columns: 330px; gap: 16px; overflow-x: auto; padding: 4px 2px 14px; scroll-snap-type: x mandatory; scrollbar-width: thin; }
-.ec-li { scroll-snap-align: start; background: #fff; border-radius: 10px; box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 10px 24px -16px rgba(0,0,0,.3); font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: rgba(0,0,0,.9); overflow: hidden; display: flex; flex-direction: column; }
-.ec-li__tete { display: flex; align-items: flex-start; gap: 8px; padding: 12px 14px 10px; }
-.ec-li__avatar { flex: none; width: 44px; height: 44px; border-radius: 4px; display: block; }
-.ec-li__qui { display: flex; flex-direction: column; min-width: 0; font-size: 12px; line-height: 1.35; color: rgba(0,0,0,.6); }
-.ec-li__qui b { font-size: 14px; color: rgba(0,0,0,.9); }
-.ec-li__quand { display: flex; align-items: center; gap: 3px; }
-.ec-li__quand svg { width: 12px; height: 12px; }
-.ec-li__suivre { margin-left: auto; font-size: 14px; font-weight: 600; color: #0a66c2; white-space: nowrap; }
-.ec-li__img img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
-.ec-li__doc { position: relative; overflow: hidden; background: #f3f2ef; }
-.ec-li__slides { display: flex; transition: transform .45s var(--ease-smooth); }
-.ec-li__slides img { flex: 0 0 100%; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
-.ec-li__page { position: absolute; top: 10px; right: 10px; padding: 3px 9px; border-radius: 99px; background: rgba(0,0,0,.65); color: #fff; font-size: 12px; font-weight: 600; }
-.ec-li__nav { position: absolute; top: 50%; width: 34px; height: 34px; margin-top: -17px; border: 0; border-radius: 50%; background: rgba(0,0,0,.6); color: #fff; font-size: 20px; line-height: 34px; cursor: pointer; }
-.ec-li__nav--g { left: 8px; } .ec-li__nav--d { right: 8px; }
-.ec-li__actions { margin-top: auto; display: flex; justify-content: space-between; padding: 4px 8px 6px; border-top: 1px solid rgba(0,0,0,.08); font-size: 11.5px; font-weight: 600; color: rgba(0,0,0,.6); }
-.ec-li__actions > span { display: flex; align-items: center; gap: 4px; padding: 8px 2px; }
-.ec-li__actions svg { width: 17px; height: 17px; flex: none; }
 /* boîte mail */
 .ec-bloc .vthumbs { margin-top: 0; }
 @media (max-width: 760px) {
@@ -5711,7 +5690,6 @@ html.pd-bloque { overflow: hidden; }
   .ec-chapo { font-size: 17px; margin-bottom: 18px; }
   .ec-une { grid-template-columns: 1fr; gap: 14px; }
   .ec-kiosque { grid-auto-columns: 72%; gap: 14px; }
-  .ec-fil { grid-auto-columns: 82%; }
 }
 
 
@@ -5928,3 +5906,40 @@ a:hover > .roll > span, a:focus-visible > .roll > span { transform: translateY(-
   .mails__liste button { grid-template-columns: 32px minmax(0,1fr); }
 }
 @media (prefers-reduced-motion: reduce) { .mails__vue img { transition: none !important; } }
+
+/* ============ ÉCRIRE : onglets ============ */
+.ec-onglets { display: flex; flex-wrap: wrap; gap: 6px 34px; border-bottom: 1px solid var(--ink-line); margin-bottom: 34px; }
+.ec-onglet { position: relative; padding: 0 0 14px; border: 0; background: none; color: var(--ink-mute); font-family: var(--font-display); font-weight: 600; font-size: clamp(22px, 2.2vw, 30px); letter-spacing: -.015em; cursor: pointer; transition: color .3s; }
+.ec-onglet sup { font-family: var(--font-body); font-size: 12px; font-weight: 500; margin-left: 4px; vertical-align: super; }
+.ec-onglet::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform .5s cubic-bezier(.65,0,.35,1); }
+.ec-onglet:hover { color: var(--ink-soft); }
+.ec-onglet.is-on { color: var(--ink); }
+.ec-onglet.is-on::after { transform: scaleX(1); }
+.ec-onglet:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.ec .ec-kicker { display: none; }
+.ec .ec-chapo { margin-top: 0; }
+.ec-bloc[hidden] { display: none; }
+.ec-bloc:not([hidden]) { animation: ecApparait .45s ease; }
+@keyframes ecApparait { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* ============ ÉCRIRE · LinkedIn : accordéon ============ */
+.li-acc { display: flex; gap: 8px; height: 460px; }
+.li-lame { position: relative; flex: 1; min-width: 0; padding: 0; border: 0; border-radius: 6px; overflow: hidden; background: #0B2E2A; cursor: pointer; transition: flex .7s cubic-bezier(.65,0,.35,1); }
+.li-lame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left center; filter: saturate(.85) brightness(.85); transition: filter .5s; }
+.li-lame__n { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%) rotate(180deg); writing-mode: vertical-rl; font: 600 12px var(--font-body); letter-spacing: .08em; color: #fff; white-space: nowrap; transition: opacity .3s; }
+.li-lame__leg { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 20px 18px; text-align: left; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.72)); opacity: 0; transform: translateY(10px); transition: opacity .4s .15s, transform .5s .15s cubic-bezier(.65,0,.35,1); }
+.li-lame__leg span { display: block; font-size: 12px; opacity: .8; }
+.li-lame__leg b { display: block; font-family: var(--font-display); font-weight: 600; font-size: 21px; line-height: 1.2; }
+.li-lame.is-on { flex: 7; }
+.li-lame.is-on img { filter: none; }
+.li-lame.is-on .li-lame__n { opacity: 0; }
+.li-lame.is-on .li-lame__leg { opacity: 1; transform: none; }
+.li-lame:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.li-acc__aide { margin-top: 12px; font-size: 13px; color: var(--ink-mute); }
+@media (max-width: 700px) {
+  .ec-onglets { gap: 4px 20px; }
+  .li-acc { height: 380px; gap: 4px; }
+  .li-lame.is-on { flex: 12; }
+  .li-lame__n { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .li-lame, .li-lame img, .li-lame__leg, .ec-onglet::after { transition: none; } .ec-bloc:not([hidden]) { animation: none; } }
