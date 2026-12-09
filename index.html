@@ -35,7 +35,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,600;1,9..144,900&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@600&display=swap" onload="this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,600;1,9..144,900&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@600&display=swap"></noscript>
 <link rel="preload" as="image" href="assets/realisations/enderjeta-portrait-v3.jpg">
-<link rel="stylesheet" href="style.css?v=116">
+<link rel="stylesheet" href="style.css?v=117">
 
 <!-- Mesure d'audience : PostHog sans cookie (persistance en mémoire), chargé après idle, avec enregistrement anonyme des visites (tout ce qui est tapé dans les champs est masqué). Pas de bandeau nécessaire. -->
 <script>
@@ -92,8 +92,6 @@
 <body>
 
 <div class="scroll-progress" aria-hidden="true"><i></i></div>
-<div class="cursor" aria-hidden="true"></div>
-<div class="cursor-dot" aria-hidden="true"></div>
 
 <!-- ============ NAV ============ -->
 <header class="nav">
@@ -2153,41 +2151,16 @@
   window.addEventListener('scroll', onScroll, {passive:true});
   onScroll();
 
-  const cursor = document.querySelector('.cursor');
-  const dot = document.querySelector('.cursor-dot');
+  // curseur : celui du système (le rond qui suit la souris a été retiré)
   const hasFinePointer = window.matchMedia('(pointer:fine)').matches;
-
-  if (cursor && dot && hasFinePointer) {
-    document.documentElement.classList.add('has-cursor');
-    let mx = -100, my = -100, cx = -100, cy = -100;
-    document.addEventListener('mousemove', (e) => {
-      mx = e.clientX; my = e.clientY;
-      dot.style.transform = 'translate3d(' + mx + 'px, ' + my + 'px, 0)';
-    });
-    function raf(){
-      cx += (mx - cx) * 0.14;
-      cy += (my - cy) * 0.14;
-      cursor.style.transform = 'translate3d(' + cx + 'px, ' + cy + 'px, 0)';
-      requestAnimationFrame(raf);
-    }
-    raf();
-    // délégation : marche aussi pour les éléments créés après coup (anneau 3D, tuiles, stations)
-    const CIBLES = 'a, button, [data-magnetic], .chip, .brand, .proof, .work, .timeline__item, .result, .c3d-carte, .pd-tuile, .pm-station, .ec-mail__lecture';
-    document.addEventListener('mouseover', e => { cursor.classList.toggle('is-hover', !!e.target.closest(CIBLES)); });
-    document.addEventListener('mouseleave', () => cursor.classList.remove('is-hover'));
-
+  if (hasFinePointer) {
     document.querySelectorAll('.brand').forEach(card => {
       card.addEventListener('mousemove', e => {
         const r = card.getBoundingClientRect();
-        const mx = ((e.clientX - r.left) / r.width) * 100;
-        const my = ((e.clientY - r.top) / r.height) * 100;
-        card.style.setProperty('--mx', mx + '%');
-        card.style.setProperty('--my', my + '%');
+        card.style.setProperty('--mx', ((e.clientX - r.left) / r.width) * 100 + '%');
+        card.style.setProperty('--my', ((e.clientY - r.top) / r.height) * 100 + '%');
       });
     });
-  } else {
-    if (cursor) cursor.style.display = 'none';
-    if (dot) dot.style.display = 'none';
   }
 
   if (hasFinePointer) {

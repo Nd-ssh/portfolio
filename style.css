@@ -71,44 +71,7 @@ body {
 
 .italic { font-style: italic; }
 
-/* ============ CURSEUR PERSONNALISÉ ============ */
-@media (pointer: fine) {
-  .has-cursor * { cursor: none !important; }
-}
-.cursor,
-.cursor-dot {
-  position: fixed;
-  top: 0; left: 0;
-  pointer-events: none;
-  z-index: 10002;
-  will-change: transform;
-}
-.cursor {
-  width: 28px; height: 28px;
-  margin-left: -14px; margin-top: -14px;
-  border: 1.5px solid var(--accent);
-  border-radius: 50%;
-  transition: width 0.3s var(--ease-smooth),
-              height 0.3s var(--ease-smooth),
-              margin 0.3s var(--ease-smooth),
-              background 0.25s ease,
-              border-color 0.25s ease;
-  mix-blend-mode: difference;
-}
-.cursor.is-hover {
-  width: 44px; height: 44px;
-  margin-left: -22px; margin-top: -22px;
-  background: var(--accent);
-  border-color: var(--accent);
-}
-.cursor-dot {
-  width: 5px; height: 5px;
-  margin-left: -2.5px; margin-top: -2.5px;
-  background: var(--accent);
-  border-radius: 50%;
-  transition: opacity 0.2s ease;
-}
-.cursor.is-hover ~ .cursor-dot { opacity: 0; }
+
 
 /* ============ BARRE DE PROGRESSION SCROLL ============ */
 .scroll-progress {
@@ -5951,8 +5914,6 @@ html.pd-bloque { overflow: hidden; }
 .contact__card:hover { background: rgba(255,255,255,.05); }
 .contact__card:hover .contact__picto { color: #EEF5F1; }
 
-/* Curseur : on garde le vrai curseur texte dans les champs du formulaire */
-@media (pointer: fine) { .has-cursor input, .has-cursor textarea, .has-cursor select { cursor: text !important; } .has-cursor select { cursor: pointer !important; } }
 .contact .bejka-peek__note { color: #C41A1F; }
 @media (max-width: 720px) {
   .bejka-peek__note { white-space: normal; width: 140px; text-align: right; font-size: 19px; top: 30%; margin-right: 8px; }
