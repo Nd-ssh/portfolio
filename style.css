@@ -6085,3 +6085,27 @@ a:hover > .roll > span, a:focus-visible > .roll > span { transform: translateY(-
   .edu-inline--ag .edu-inline__list li > span.edu-when { margin-bottom: 0; align-self: end; }
   .edu-inline--ag .edu-inline__list li > div { align-self: start; }
 }
+/* v131 : tête de Contact au même style que les autres chapitres */
+#contact .contact__head { margin-bottom: 72px; }
+#contact .contact__head .chapter__marker { opacity: 1; transform: none; border-color: rgba(238, 245, 241, .22); color: rgba(238, 245, 241, .75); }
+#contact .contact__head .chapter__title { margin-bottom: 0; color: inherit; }
+#contact .contact__head .chapter__num { color: var(--accent-2); }
+@media (max-width: 480px) { #contact .contact__head { margin-bottom: 48px; } }
+#contact.in-view .chapter__title .word > i { transform: translateY(0); opacity: 1; }
+@media (prefers-reduced-motion: reduce) { #contact .chapter__title .word > i { transform: none; opacity: 1; } }
+/* v132 : cercles des marques à la couleur de chaque marque */
+#creer .maker { --mk: #fff; background: var(--mk); overflow: hidden; }
+#creer .maker:hover, #creer .maker:focus-visible { background: var(--mk); }
+#creer .maker[data-brand="itgreen"] { --mk: #073034; }
+#creer .maker[data-brand="abk"] { --mk: #DEDAD2; }
+#creer .maker[data-brand="pca9"] { --mk: #012F51; }
+#creer .maker[data-brand="greenleo"] { --mk: #000; }
+#creer .maker[data-brand="erhart"], #creer .maker[data-brand="preo"] { --mk: #1F2F2B; }
+#creer .maker[data-brand="itgreen"] .maker__logo { width: 76%; }
+#creer .maker[data-brand="greenleo"] .maker__logo, #creer .maker[data-brand="erhart"] .maker__logo { width: 86%; }
+#creer .maker[data-brand="preo"] .maker__logo img { max-height: 62px; }
+#creer .maker[data-brand="pca9"] .maker__logo { width: 100%; }
+#creer .maker[data-brand="pca9"] .maker__logo img { max-height: none; width: 100%; }
+#creer .maker { box-shadow: 0 0 0 1px rgba(255,255,255,.32); }
+#creer .maker:hover, #creer .maker:focus-visible { box-shadow: 0 0 0 4px var(--accent); }
+#creer .maker[data-brand="itgreen"] .maker__logo { width: 84%; }
