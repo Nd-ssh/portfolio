@@ -5943,3 +5943,85 @@ a:hover > .roll > span, a:focus-visible > .roll > span { transform: translateY(-
   .li-lame__n { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .li-lame, .li-lame img, .li-lame__leg, .ec-onglet::after { transition: none; } .ec-bloc:not([hidden]) { animation: none; } }
+
+/* ---------- Parcours : les années en géant (v127, choix d'Ender, remplace la ligne de métro) ---------- */
+.timeline.timeline--ag { padding-left: 0; margin-bottom: 96px; }
+.timeline.timeline--ag::before, .timeline.timeline--ag::after { display: none; }
+.timeline--ag .timeline__item {
+  margin-left: 0; padding: 30px 0;
+  display: grid; align-items: center; column-gap: 40px; row-gap: 6px;
+  grid-template-columns: 250px minmax(0, 1fr) 200px;
+  grid-template-areas: "an body im" "when body im";
+  grid-template-rows: auto 1fr;
+}
+.timeline--ag .timeline__item::before { display: none; }
+.timeline--ag .timeline__item:hover { padding-left: 0; }
+.timeline--ag .ag-an {
+  grid-area: an; align-self: end;
+  font-family: var(--font-display); font-weight: 900; font-size: 84px; line-height: .9; letter-spacing: -.04em;
+  color: transparent; -webkit-text-stroke: 1.3px var(--ink);
+  transition: color .45s var(--ease-smooth), -webkit-text-stroke-color .45s var(--ease-smooth);
+}
+.timeline--ag .timeline__when { grid-area: when; align-self: start; padding-top: 4px; }
+.timeline--ag .timeline__body { grid-area: body; }
+.timeline--ag .timeline__body p { margin-bottom: 12px; }
+.timeline--ag .ag-im {
+  grid-area: im; align-self: center; aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden; background: var(--paper-2);
+  opacity: .4; filter: grayscale(1); transition: opacity .45s var(--ease-smooth), filter .45s var(--ease-smooth);
+}
+.timeline--ag .ag-im img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.timeline--ag .ag-im--logo { background: #fff; box-shadow: 0 0 0 1px var(--ink-line); }
+.timeline--ag .ag-im--logo img { object-fit: contain; padding: 22%; }
+.timeline--ag .timeline__item:hover .ag-an,
+.timeline--ag .timeline__item:focus-within .ag-an { color: var(--accent); -webkit-text-stroke-color: var(--accent); }
+.timeline--ag .timeline__item:hover .ag-im,
+.timeline--ag .timeline__item:focus-within .ag-im { opacity: 1; filter: none; }
+@media (max-width: 1000px) {
+  .timeline--ag .timeline__item { grid-template-columns: 170px minmax(0, 1fr); grid-template-areas: "an body" "when body"; column-gap: 28px; }
+  .timeline--ag .ag-an { font-size: 60px; }
+  .timeline--ag .ag-im { display: none; }
+}
+@media (max-width: 640px) {
+  .timeline--ag .timeline__item { grid-template-columns: 1fr; grid-template-areas: "an" "when" "body"; row-gap: 4px; padding: 26px 0; }
+  .timeline--ag .ag-an { font-size: 52px; }
+  .timeline--ag .timeline__when { margin-bottom: 10px; }
+}
+@media (hover: none) {
+  .timeline--ag .ag-an { color: var(--accent); -webkit-text-stroke-color: var(--accent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .timeline--ag .ag-an, .timeline--ag .ag-im { transition: none; }
+}
+
+/* ---------- Créer : « Toutes les créations, marque par marque » = logos dans des cercles, sans texte (v127) ---------- */
+#creer .makers { display: flex; flex-wrap: wrap; gap: 22px; grid-template-columns: none; }
+#creer .maker {
+  position: relative; width: 112px; height: 112px; padding: 0; gap: 0;
+  align-items: center; justify-content: center;
+  border-radius: 50%; background: #fff; border: 0;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.18);
+  transition: transform .4s var(--ease-smooth), box-shadow .4s var(--ease-smooth);
+}
+#creer .maker:last-child:nth-child(odd) { grid-column: auto; }
+#creer .maker:hover, #creer .maker:focus-visible { transform: translateY(-4px); background: #fff; box-shadow: 0 0 0 4px var(--accent); }
+#creer .maker:focus-visible { outline: none; }
+#creer .maker__logo { height: auto; margin: 0; width: 70%; justify-content: center; }
+#creer .maker__logo img { max-width: 100%; max-height: 52px; border-radius: 0; filter: none; }
+#creer .maker[data-brand="abk"] .maker__logo img { filter: none; }
+#creer .maker__name, #creer .maker__desc, #creer .maker__meta, #creer .maker__cta {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+@media (max-width: 640px) {
+  #creer .makers { gap: 14px; justify-content: flex-start; }
+  #creer .maker { width: calc((100% - 28px) / 3); height: auto; aspect-ratio: 1; }
+}
+
+/* ---------- Écrire : les 4 onglets tiennent sur une ligne sur téléphone (v127) ---------- */
+@media (max-width: 700px) {
+  .ec-onglets { flex-wrap: nowrap; justify-content: space-between; gap: 6px; }
+  .ec-onglet { font-size: clamp(13px, 3.8vw, 19px); white-space: nowrap; letter-spacing: -.02em; padding-bottom: 12px; }
+  .ec-onglet sup { font-size: 10px; margin-left: 2px; }
+}
+#creer .makers__titre { text-align: center; }
+#creer .makers { justify-content: center; }
+@media (max-width: 640px) { #creer .makers { justify-content: center; } }

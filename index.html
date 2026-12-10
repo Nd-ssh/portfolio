@@ -35,7 +35,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,600;1,9..144,900&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@600&display=swap" onload="this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,600;1,9..144,900&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@600&display=swap"></noscript>
 <link rel="preload" as="image" href="assets/realisations/enderjeta-portrait-v3.jpg">
-<link rel="stylesheet" href="style.css?v=126">
+<link rel="stylesheet" href="style.css?v=127">
 
 <!-- Mesure d'audience : PostHog sans cookie (persistance en mémoire), chargé après idle, avec enregistrement anonyme des visites (tout ce qui est tapé dans les champs est masqué). Pas de bandeau nécessaire. -->
 <script>
@@ -241,7 +241,7 @@
         <span class="logos__cta"><span data-en="See the work">Voir les créations</span> <span aria-hidden="true">→</span></span>
       </button>
     <button type="button" class="logos__item logos__item--greenleo" data-brand="greenleo">
-        <span class="logos__cover" aria-hidden="true"><img src="assets/realisations/greenleo-ig-story-01-teaser.webp" alt="" loading="lazy"></span>
+        <span class="logos__cover" aria-hidden="true"><img src="assets/realisations/greenleo-flyer-1-recto.webp" style="object-position:12% 50%" alt="" loading="lazy"></span>
       <span class="logos__img"><img src="assets/logos/greenleo.png" alt="" loading="lazy"></span>
       <span class="logos__name">GreenLeo</span>
       <span class="logos__desc" data-en="PC rental for students">Location de PC pour étudiants</span>
@@ -523,39 +523,39 @@
 
   <p class="makers__titre" data-en="All the work, brand by brand">Toutes les créations, marque par marque</p>
   <div class="makers">
-      <button type="button" class="maker" data-brand="itgreen">
+      <button type="button" class="maker" data-brand="itgreen" title="ITGREEN">
         <span class="maker__logo"><img src="assets/logos/itgreen.png" alt="" loading="lazy"></span>
         <span class="maker__name">ITGREEN</span>
         <span class="maker__meta" data-en="Print · Web · Social media · Emailing">Print · Web · Réseaux sociaux · Emailing</span>
         <span class="maker__cta"><span data-en="See the work">Voir les créations</span> <span aria-hidden="true">→</span></span>
       </button>
-      <button type="button" class="maker" data-brand="abk">
+      <button type="button" class="maker" data-brand="abk" title="ABK Rénov'">
         <span class="maker__logo"><img src="assets/logos/abk.png" alt="" loading="lazy"></span>
         <span class="maker__name">ABK Rénov'</span>
         <span class="maker__meta" data-en="Identity · Print · Web · Social media">Identité · Print · Web · Réseaux sociaux</span>
         <span class="maker__cta"><span data-en="See the work">Voir les créations</span> <span aria-hidden="true">→</span></span>
       </button>
-      <button type="button" class="maker" data-brand="pca9">
+      <button type="button" class="maker" data-brand="pca9" title="PC@9">
         <span class="maker__logo"><img src="assets/logos/pca9.png" alt="" loading="lazy"></span>
         <span class="maker__name">PC@9</span>
         <span class="maker__meta" data-en="Motion design · Print · E-commerce · Social media">Motion design · Print · E-commerce · Réseaux sociaux</span>
         <span class="maker__cta"><span data-en="See the work">Voir les créations</span> <span aria-hidden="true">→</span></span>
       </button>
-      <button type="button" class="maker" data-brand="greenleo">
+      <button type="button" class="maker" data-brand="greenleo" title="GreenLeo">
         <span class="maker__logo"><img src="assets/logos/greenleo.png" alt="" loading="lazy"></span>
         <span class="maker__name">GreenLeo</span>
         <span class="maker__meta" data-en="Identity · Print · Social media">Identité · Print · Réseaux sociaux</span>
         <span class="maker__cta"><span data-en="See the work">Voir les créations</span> <span aria-hidden="true">→</span></span>
       </button>
       
-      <button type="button" class="maker" data-brand="erhart">
+      <button type="button" class="maker" data-brand="erhart" title="Erhart &amp; Fils">
         <span class="maker__logo"><img src="assets/logos/erhart.png" alt="" loading="lazy"></span>
         <span class="maker__name">Erhart &amp; Fils</span>
         <span class="maker__desc" data-en="Cabinetmaker in Oberhaslach">Ébénisterie à Oberhaslach</span>
         <span class="maker__meta" data-en="Print · Social media · Recruitment">Print · Réseaux sociaux · Recrutement</span>
         <span class="maker__cta"><span data-en="See the work">Voir les créations</span> <span aria-hidden="true">→</span></span>
       </button>
-      <button type="button" class="maker" data-brand="preo">
+      <button type="button" class="maker" data-brand="preo" title="Le PréO Scène">
         <span class="maker__logo"><img src="assets/logos/lepreo.png" alt="" loading="lazy"></span>
         <span class="maker__name">Le PréO Scène</span>
         <span class="maker__desc" data-en="Cultural venue in Oberhausbergen">Scène conventionnée d'Oberhausbergen</span>
@@ -696,8 +696,9 @@
     </p>
   </div>
 
-  <ol class="timeline">
-    <li class="timeline__item">
+  <ol class="timeline timeline--ag">
+    <li class="timeline__item" data-ag="0">
+      <span class="ag-an" aria-hidden="true">2025</span>
       <div class="timeline__when" data-en="Oct. 2025 → Today">Oct. 2025 → Aujourd'hui</div>
       <div class="timeline__body">
         <div class="timeline__logos">
@@ -712,9 +713,11 @@
         </div>
         <button type="button" class="timeline__works" data-brand="itgreen"><span data-en="See the work">Voir les créations</span> <span aria-hidden="true">→</span></button>
       </div>
+      <div class="ag-im" aria-hidden="true"><img src="assets/realisations/itgreen-bache-totem-rendu.webp" alt="" loading="lazy"></div>
     </li>
 
-    <li class="timeline__item">
+    <li class="timeline__item" data-ag="1">
+      <span class="ag-an" aria-hidden="true">2025</span>
       <div class="timeline__when">2025 · 2026</div>
       <div class="timeline__body">
         <div class="timeline__logos">
@@ -727,9 +730,11 @@
         </div>
         <button type="button" class="timeline__works" data-brand="abk"><span data-en="See the work">Voir les créations</span> <span aria-hidden="true">→</span></button>
       </div>
+      <div class="ag-im" aria-hidden="true"><img src="assets/realisations/abk-vue-ensemble.webp" alt="" loading="lazy"></div>
     </li>
 
-    <li class="timeline__item">
+    <li class="timeline__item" data-ag="2">
+      <span class="ag-an" aria-hidden="true">2024</span>
       <div class="timeline__when">2024 · 2025</div>
       <div class="timeline__body">
         <div class="timeline__logos">
@@ -742,9 +747,11 @@
         </div>
         <button type="button" class="timeline__works" data-brand="erhart"><span data-en="See the work">Voir les créations</span> <span aria-hidden="true">→</span></button>
       </div>
+      <div class="ag-im" aria-hidden="true"><img src="assets/realisations/erhart-cuisine-1.webp" alt="" loading="lazy"></div>
     </li>
 
-    <li class="timeline__item">
+    <li class="timeline__item" data-ag="3">
+      <span class="ag-an" aria-hidden="true">2023</span>
       <div class="timeline__when">2023</div>
       <div class="timeline__body">
         <div class="timeline__logos">
@@ -757,9 +764,11 @@
         </div>
         <button type="button" class="timeline__works" data-brand="preo"><span data-en="See the work">Voir les créations</span> <span aria-hidden="true">→</span></button>
       </div>
+      <div class="ag-im" aria-hidden="true"><img src="assets/realisations/preo-livret-couverture.webp" alt="" loading="lazy"></div>
     </li>
 
-    <li class="timeline__item">
+    <li class="timeline__item" data-ag="4">
+      <span class="ag-an" aria-hidden="true">2022</span>
       <div class="timeline__when">2022</div>
       <div class="timeline__body">
         <div class="timeline__logos">
@@ -771,9 +780,11 @@
           <span data-en="HR">RH</span><span>SEO</span><span data-en="Digital monitoring">Veille</span><span data-en="Internal comms">Comm. interne</span>
         </div>
       </div>
+      <div class="ag-im ag-im--logo" aria-hidden="true"><img src="assets/logos/adestan.png" alt="" loading="lazy"></div>
     </li>
 
-    <li class="timeline__item">
+    <li class="timeline__item" data-ag="5">
+      <span class="ag-an" aria-hidden="true">2021</span>
       <div class="timeline__when">2021</div>
       <div class="timeline__body">
         <div class="timeline__logos">
@@ -785,6 +796,7 @@
           <span data-en="Journalism">Journalisme</span><span data-en="Writing">Rédaction</span><span data-en="Politics">Politique</span>
         </div>
       </div>
+      <div class="ag-im" aria-hidden="true"><img src="https://i.ytimg.com/vi/7EsXV9Iep60/hqdefault.jpg" alt="" loading="lazy"></div>
     </li>
   </ol>
 
@@ -2880,7 +2892,6 @@
   io.observe(p);
 })();
 </script>
-<script src="parcours-metro.js?v=1" defer></script>
 <script src="ecrire.js?v=8" defer></script>
 <script src="piloter-dash.js?v=2" defer></script>
 <script src="creer3d.js?v=10" defer></script>
