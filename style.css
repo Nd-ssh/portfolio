@@ -6109,3 +6109,6 @@ a:hover > .roll > span, a:focus-visible > .roll > span { transform: translateY(-
 #creer .maker { box-shadow: 0 0 0 1px rgba(255,255,255,.32); }
 #creer .maker:hover, #creer .maker:focus-visible { box-shadow: 0 0 0 4px var(--accent); }
 #creer .maker[data-brand="itgreen"] .maker__logo { width: 84%; }
+
+.hero__tagline a { color: inherit; text-decoration: underline; text-decoration-color: currentColor; text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color .2s; }
+.hero__tagline a:hover, .hero__tagline a:focus-visible { color: var(--accent, #3F6F63); }
